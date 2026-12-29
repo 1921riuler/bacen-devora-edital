@@ -1,6 +1,6 @@
 (() => {
 const D = window.D, K = 'devora-v1', $ = s => document.querySelector(s), app = $('#app');
-const vazio = () => ({q: {}, top: {}, tar: {}, card: {}, sim: [], prova: {}, dis: {}});
+const vazio = () => ({q: {}, top: {}, tar: {}, card: {}, sim: [], prova: {}, dis: {}, hist: []});
 let S = vazio();
 try { S = Object.assign(S, JSON.parse(localStorage.getItem(K))); } catch (e) {}
 const salva = () => { try { localStorage.setItem(K, JSON.stringify(S)); } catch (e) { alert('Não consegui salvar neste navegador. Faça um backup na aba Backup.'); } };
@@ -21,6 +21,38 @@ function registra(mapa, id, certo) {
   certo ? (r.c++, r.box = Math.min(r.box + 1, 4)) : (r.e++, r.box = 0);
   r.ult = certo ? 1 : 0; r.due = dia(INT[r.box]); mapa[id] = r; salva();
 }
+/* ajuste ao desempenho: assuntos com mais erro e mais pontos aparecem mais */
+const responde = (q, certo) => { S.hist.push([dia(), q.d, certo ? 1 : 0]); if (S.hist.length > 4000) S.hist.shift(); registra(S.q, q.id, certo); };
+const chave = q => q.d + ':' + q.t;
+function assuntos() {
+  const m = {};
+  D.q.forEach(q => { const a = m[chave(q)] || (m[chave(q)] = {d: q.d, t: q.t, total: 0, vistas: 0, ok: 0}); a.total++; const r = S.q[q.id]; if (r) { a.vistas++; a.ok += r.ult; } });
+  Object.values(m).forEach(a => a.m = (a.ok + 1) / (a.vistas + 2));
+  return m;
+}
+const pontos = d => D.disc.find(x => x.id === d).p;
+function adaptativo(lista, n) {
+  const A = assuntos(), hoje = dia(), qt = {};
+  D.q.forEach(q => qt[q.d] = (qt[q.d] || 0) + 1);
+  const peso = q => { const a = A[chave(q)], r = S.q[q.id]; const fraco = q.t === 'Diagnóstico' || !a.vistas ? .5 : 1 - a.m;
+    return pontos(q.d) / qt[q.d] * (.1 + fraco) ** 2 * (!r ? 1 : !r.ult ? 1.5 : r.due <= hoje ? .6 : .1); };
+  return juntaTextos(lista.map(q => [Math.random() ** (1 / peso(q)), q]).sort((x, y) => y[0] - x[0]).slice(0, n).map(x => x[1]));
+}
+/* perguntas do mesmo texto ficam juntas, como na prova */
+function juntaTextos(l) { const o = []; l.forEach(q => { if (o.includes(q)) return; o.push(q); if (q.tx) l.forEach(x => { if (x.tx === q.tx && x !== q) o.push(x); }); }); return o; }
+const fracos = () => Object.values(assuntos()).filter(a => a.t !== 'Diagnóstico' && a.vistas >= 2 && a.ok / a.vistas < .7).sort((a, b) => pontos(b.d) * (1 - b.m) - pontos(a.d) * (1 - a.m));
+const semana = d => { const h = S.hist.filter(x => x[1] === d && x[0] > dia(-7)); return h.length ? Math.round(100 * h.reduce((a, x) => a + x[2], 0) / h.length) + '% (' + h.length + ')' : '–'; };
+const reforco = () => {
+  const l = D.disc.map(x => ({x, r: desempenho(x.id)})).filter(o => o.r.vistas >= 5 && o.r.taxa < .8).map(o => ({x: o.x, g: o.x.p * (1 - o.r.taxa)})).sort((a, b) => b.g - a.g).slice(0, 3);
+  const s = l.reduce((a, o) => a + o.g, 0);
+  return l.map(o => ({x: o.x, h: Math.max(.5, Math.round(12 * o.g / s) / 2)}));
+};
+function relatorio() {
+  return 'Relatório Devora Edital ' + br(dia()) + '\n\nPor disciplina (acerto / vistas):\n' + D.disc.map(x => { const r = desempenho(x.id); return `- ${x.n}: ${r.vistas ? Math.round(r.taxa * 100) + '%' : 'sem dado'} (${r.vistas}/${r.total}), 7 dias: ${semana(x.id)}`; }).join('\n') +
+    '\n\nAssuntos fracos:\n' + (fracos().slice(0, 12).map(a => `- ${nomeD(a.d)} / ${a.t}: ${a.ok}/${a.vistas}`).join('\n') || '- nenhum ainda') +
+    '\n\nQuestões em que errei por último:\n' + (D.q.filter(q => S.q[q.id] && !S.q[q.id].ult).sort((a, b) => S.q[b.id].e - S.q[a.id].e).slice(0, 20).map(q => `- [${q.d}/${q.t}] ${q.q.split('\n')[0].slice(0, 140)}`).join('\n') || '- nenhuma');
+}
+const textoBase = id => { const [titulo, ...resto] = D.textos[id].split('\n'); return `<div class="card texto"><b>${esc(titulo)}</b><div class="enun">${esc(resto.join('\n').trim())}</div></div>`; };
 const vencidas = () => D.q.filter(q => S.q[q.id] && S.q[q.id].due <= dia());
 
 /* acerto por disciplina = última resposta de cada questão vista */
@@ -50,10 +82,14 @@ V.inicio = () => {
    <div class="card"><div class="mu">Revisão vencida</div><div class="big">${vencidas().length}</div><a class="btn" href="#treino/revisao">Revisar agora</a></div>
   </div>
   <div class="row"><a class="btn" href="#treino/diag">Diagnóstico (40)</a><a class="btn sec" href="#treino">Treinar</a><a class="btn sec" href="#simulado">Simulado</a></div>
-  <div class="card"><h2>Por disciplina</h2><div class="tw"><table><tr><th>Disciplina</th><th>Pts</th><th>Acerto</th><th>Questões vistas</th><th>Edital</th></tr>
-  ${D.disc.map(x => { const r = desempenho(x.id); return `<tr><td><a href="#treino/${x.id}">${x.n}</a></td><td>${x.p}</td><td>${r.vistas ? Math.round(r.taxa * 100) + '%' : '–'}</td><td>${r.vistas}/${r.total}</td><td>${Math.round(dominio(x.id) * 100)}%</td></tr>`; }).join('')}
+  <div class="card"><h2>Onde melhorar</h2>${fracos().length ? fracos().slice(0, 6).map(a => `<div class="top"><span><b>${esc(a.t)}</b> <span class="mu">${nomeD(a.d)} · ${a.ok}/${a.vistas}</span></span><a href="#resumos/${['pt', 'en', 'rlm', 'leg'].includes(a.d) ? 'ger' : a.d}">resumo</a><a href="#treino/t:${a.d}:${encodeURIComponent(a.t)}">treinar</a></div>`).join('') : '<p class="mu">Aparece depois que você responder algumas questões.</p>'}
+  ${reforco().length ? `<p><b>Reforço sugerido para esta semana</b> (dentro das 20h): ${reforco().map(o => `${o.x.n} ${String(o.h).replace('.', ',')}h`).join(' · ')}.</p>` : ''}
+  <div class="row"><a class="btn" href="#treino/adaptativo">Treino adaptativo (20)</a><button id="rel" class="sec">Copiar relatório para o Claude</button></div><textarea id="reltx" hidden></textarea></div>
+  <div class="card"><h2>Por disciplina</h2><div class="tw"><table><tr><th>Disciplina</th><th>Pts</th><th>Acerto</th><th>7 dias</th><th>Questões vistas</th><th>Edital</th></tr>
+  ${D.disc.map(x => { const r = desempenho(x.id); return `<tr><td><a href="#treino/${x.id}">${x.n}</a></td><td>${x.p}</td><td>${r.vistas ? Math.round(r.taxa * 100) + '%' : '–'}</td><td>${semana(x.id)}</td><td>${r.vistas}/${r.total}</td><td>${Math.round(dominio(x.id) * 100)}%</td></tr>`; }).join('')}
   </table></div><p class="mu">A estimativa multiplica o seu acerto em cada disciplina pelos pontos dela. É treino com questões autorais, não previsão de nota.</p></div>`;
   em('[data-t]', 'change', e => { S.tar[e.dataset.t] = e.checked; salva(); });
+  $('#rel').onclick = () => { const t = relatorio(), ta = $('#reltx'); ta.hidden = false; ta.value = t; ta.select(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => $('#rel').textContent = 'Copiado. Cole no Claude.', () => $('#rel').textContent = 'Selecione e copie o texto abaixo'); };
 };
 
 V.edital = () => {
@@ -77,10 +113,10 @@ function sessao(lista, titulo) {
   const passo = () => {
     if (i >= lista.length) { app.innerHTML = `<h1>${titulo}</h1><div class="card"><div class="big">${ac}/${lista.length}</div><p>${lista.length ? Math.round(100 * ac / lista.length) + '% de acerto. O que você errou volta amanhã na revisão.' : 'Nada para revisar agora.'}</p><a class="btn" href="#treino">Nova sessão</a></div>`; return; }
     const q = lista[i], ops = embaralha(q.o);
-    app.innerHTML = `<div class="mu">${titulo} · ${i + 1}/${lista.length} · ${nomeD(q.d)} · ${esc(q.t)}</div><div class="card"><p>${esc(q.q)}</p>${ops.map((o, j) => `<button class="op" data-j="${j}">${'ABCDE'[j]}) ${esc(o)}</button>`).join('')}<div id="fb"></div></div>`;
+    app.innerHTML = `<div class="mu">${titulo} · ${i + 1}/${lista.length} · ${nomeD(q.d)} · ${esc(q.t)}</div>${q.tx ? textoBase(q.tx) : ''}<div class="card"><p class="enun">${esc(q.q)}</p>${ops.map((o, j) => `<button class="op" data-j="${j}">${'ABCDE'[j]}) ${esc(o)}</button>`).join('')}<div id="fb"></div></div>`;
     em('.op', 'click', b => {
       const certo = ops[b.dataset.j] === q.o[0];
-      registra(S.q, q.id, certo); if (certo) ac++;
+      responde(q, certo); if (certo) ac++;
       app.querySelectorAll('.op').forEach(x => { x.disabled = true; if (ops[x.dataset.j] === q.o[0]) x.classList.add('ok'); });
       if (!certo) b.classList.add('no');
       $('#fb').innerHTML = `<p><b>${certo ? 'Certo.' : 'Errado.'}</b> ${esc(q.x)}</p><button id="prox">Próxima</button>`;
@@ -93,12 +129,16 @@ function sessao(lista, titulo) {
 V.treino = arg => {
   if (arg === 'diag') return sessao(D.q.filter(q => q.dg).sort((a, b) => a.dg - b.dg), 'Diagnóstico');
   if (arg === 'revisao') return sessao(embaralha(vencidas()), 'Revisão do dia');
-  const pool = f => embaralha(D.q.filter(f)).sort((a, b) => (S.q[a.id] ? 1 : 0) - (S.q[b.id] ? 1 : 0));
-  if (arg === 'gerais') return sessao(pool(q => ['pt', 'en', 'rlm', 'leg'].includes(q.d)).slice(0, 20), 'Gerais');
-  if (D.disc.some(x => x.id === arg)) return sessao(pool(q => q.d === arg).slice(0, 20), nomeD(arg));
+  const pool = (f, n = 20) => adaptativo(D.q.filter(f), n);
+  if (arg === 'adaptativo') return sessao(pool(() => true), 'Treino adaptativo');
+  if (arg === 'fgv') return sessao(pool(q => q.f, 30), 'Estilo FGV');
+  if (arg === 'texto') { const ids = Object.keys(D.textos).filter(id => id[0] === 'e'), falta = id => D.q.filter(q => q.tx === id && !(S.q[q.id] && S.q[q.id].ult)).length; const id = embaralha(ids).sort((a, b) => falta(b) - falta(a))[0]; return sessao(D.q.filter(q => q.tx === id), 'Inglês: texto completo'); }
+  if (arg && arg.startsWith('t:')) { const [, d, ...t] = arg.split(':'); const nome = decodeURIComponent(t.join(':')); return sessao(pool(q => q.d === d && q.t === nome), nomeD(d) + ' · ' + esc(nome)); }
+  if (arg === 'gerais') return sessao(pool(q => ['pt', 'en', 'rlm', 'leg'].includes(q.d)), 'Gerais');
+  if (D.disc.some(x => x.id === arg)) return sessao(pool(q => q.d === arg), nomeD(arg));
   const erradas = D.q.filter(q => S.q[q.id] && !S.q[q.id].ult);
-  app.innerHTML = `<h1>Treino</h1><p class="mu">${D.q.length} questões. Sessões de 20, começando pelas que você ainda não viu.</p>
-  <div class="row"><a class="btn" href="#treino/revisao">Revisão do dia (${vencidas().length})</a><a class="btn sec" href="#treino/diag">Diagnóstico</a><button class="sec" id="err">Só as que errei (${erradas.length})</button><button class="sec" id="mix">Misturado (30)</button></div>
+  app.innerHTML = `<h1>Treino</h1><p class="mu">${D.q.length} questões. As sessões se ajustam: aparecem mais os assuntos que você erra, os que valem mais pontos e o que ainda não viu.</p>
+  <div class="row"><a class="btn" href="#treino/adaptativo">Adaptativo (20)</a><a class="btn sec" href="#treino/fgv">Estilo FGV (30)</a><a class="btn sec" href="#treino/texto">Inglês: um texto</a></div><div class="row"><a class="btn" href="#treino/revisao">Revisão do dia (${vencidas().length})</a><a class="btn sec" href="#treino/diag">Diagnóstico</a><button class="sec" id="err">Só as que errei (${erradas.length})</button><button class="sec" id="mix">Misturado (30)</button></div>
   <div class="grid">${D.disc.map(x => { const r = desempenho(x.id); return `<a class="card" style="text-decoration:none;color:inherit" href="#treino/${x.id}"><b>${x.n}</b><div class="mu">${x.p} pontos · ${r.vistas}/${r.total} vistas${r.vistas ? ' · ' + Math.round(r.taxa * 100) + '%' : ''}</div>${barra(r.vistas / r.total)}</a>`; }).join('')}</div>`;
   $('#err').onclick = () => sessao(embaralha(erradas), 'Caderno de erros');
   $('#mix').onclick = () => sessao(embaralha(D.q).slice(0, 30), 'Misturado');
@@ -107,11 +147,16 @@ V.treino = arg => {
 V.simulado = () => {
   app.innerHTML = `<h1>Simulado no formato da prova</h1><div class="card"><p>90 questões com a mesma distribuição do edital (30 gerais, 60 específicas), 5 horas, correção só no fim. Mínimos: 15 gerais e 30 específicas.</p><button id="go">Começar</button></div>
   ${S.sim.length ? `<div class="card"><h2>Seus simulados</h2><table><tr><th>Data</th><th>Gerais /30</th><th>Específicos /60</th></tr>${S.sim.map(s => `<tr><td>${br(s.d)}</td><td>${s.g}</td><td>${s.e}</td></tr>`).join('')}</table></div>` : ''}
-  <p class="mu">O banco é pequeno para muitos simulados sem repetir questão: use também as provas reais na aba Provas FGV.</p>`;
+  <p class="mu">Questões inéditas entram primeiro; a distribuição não se adapta, para medir você como a prova mede. Use também as provas reais na aba Provas FGV.</p>`;
   $('#go').onclick = () => {
-    const qs = ['pt', 'en', 'rlm', 'leg', 'd1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'd8'].flatMap(d => embaralha(D.q.filter(q => q.d === d)).slice(0, D.disc.find(x => x.id === d).p));
+    const novas = l => embaralha(l).sort((a, b) => (S.q[a.id] ? 1 : 0) - (S.q[b.id] ? 1 : 0));
+    const qs = ['pt', 'en', 'rlm', 'leg', 'd1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'd8'].flatMap(d => {
+      const todas = D.q.filter(q => q.d === d), n = pontos(d);
+      const com = novas(todas.filter(q => q.tx)), base = com.length ? todas.filter(q => q.tx === com[0].tx).slice(0, d === 'en' ? 7 : 6) : [];
+      return base.concat(novas(todas.filter(q => !q.tx)).slice(0, n - base.length));
+    });
     const ops = qs.map(q => embaralha(q.o)), resp = {};
-    app.innerHTML = `<h1>Simulado <span class="timer" id="tm"></span></h1>` + qs.map((q, i) => `<div class="card" id="c${i}"><div class="mu">${i + 1} · ${nomeD(q.d)}</div><p>${esc(q.q)}</p>${ops[i].map((o, j) => `<button class="op" data-i="${i}" data-j="${j}">${'ABCDE'[j]}) ${esc(o)}</button>`).join('')}<div class="mu" id="x${i}"></div></div>`).join('') + `<button id="fim">Entregar</button><div id="res"></div>`;
+    app.innerHTML = `<h1>Simulado <span class="timer" id="tm"></span></h1>` + qs.map((q, i) => `${q.tx && (!i || qs[i - 1].tx !== q.tx) ? textoBase(q.tx) : ''}<div class="card" id="c${i}"><div class="mu">${i + 1} · ${nomeD(q.d)}</div><p class="enun">${esc(q.q)}</p>${ops[i].map((o, j) => `<button class="op" data-i="${i}" data-j="${j}">${'ABCDE'[j]}) ${esc(o)}</button>`).join('')}<div class="mu" id="x${i}"></div></div>`).join('') + `<button id="fim">Entregar</button><div id="res"></div>`;
     cronometro('#tm', 5 * 3600); window.scrollTo(0, 0);
     em('.op', 'click', b => { resp[b.dataset.i] = +b.dataset.j; b.parentNode.querySelectorAll('.op').forEach(x => x.classList.toggle('sel', x === b)); });
     $('#fim').onclick = () => {
@@ -121,7 +166,7 @@ V.simulado = () => {
       qs.forEach((q, i) => {
         const certo = ops[i][resp[i]] === q.o[0];
         if (certo) D.disc.find(x => x.id === q.d).g === 'G' ? g++ : e++;
-        if (i in resp) registra(S.q, q.id, certo);
+        if (i in resp) responde(q, certo);
         app.querySelectorAll(`[data-i="${i}"]`).forEach(x => { x.disabled = true; x.classList.remove('sel'); if (ops[i][x.dataset.j] === q.o[0]) x.classList.add('ok'); else if (+x.dataset.j === resp[i]) x.classList.add('no'); });
         $('#x' + i).textContent = q.x;
       });
@@ -154,7 +199,7 @@ V.provas = arg => {
 
 V.cards = arg => {
   const todos = D.cards.filter(c => !arg || c.d === arg);
-  const fila = embaralha(todos.filter(c => !S.card[c.id] || S.card[c.id].due <= dia()));
+  const fila = embaralha(todos.filter(c => !S.card[c.id] || S.card[c.id].due <= dia())).sort((a, b) => (a.d === 'ger' ? .5 : desempenho(a.d).taxa) - (b.d === 'ger' ? .5 : desempenho(b.d).taxa));
   let i = 0;
   const passo = () => {
     const c = fila[i];

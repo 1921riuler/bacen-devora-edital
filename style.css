@@ -37,3 +37,5 @@ code{background:var(--ln);border-radius:4px;padding:0 4px;font-size:.9em;overflo
 details summary{cursor:pointer;font-weight:600}
 label.tar{display:flex;gap:8px;padding:5px 0}label.tar input{margin-top:6px}
 .hoje{border-left:4px solid var(--ac2)}
+.enun{white-space:pre-wrap}
+.texto{max-height:45vh;overflow:auto;border-left:4px solid var(--ac)}
