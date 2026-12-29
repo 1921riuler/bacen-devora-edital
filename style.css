@@ -40,3 +40,5 @@ label.tar{display:flex;gap:8px;padding:5px 0}label.tar input{margin-top:6px}
 .enun{white-space:pre-wrap}
 .texto{max-height:45vh;overflow:auto;border-left:4px solid var(--ac)}
 .com{border-top:1px solid var(--ln);margin-top:8px}.com h3{margin:.8em 0 .2em}.com p{margin:.3em 0 .7em}.com .minha{border-left:4px solid var(--no);padding-left:10px}
+pre{background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:10px 12px;overflow-x:auto;font-size:.86rem;line-height:1.45}
+.ex{border-left:4px solid var(--ac2);padding:2px 0 2px 12px;margin:14px 0}.ex p{margin:.3em 0}

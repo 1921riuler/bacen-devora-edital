@@ -1,6 +1,6 @@
 (() => {
 const D = window.D, K = 'devora-v1', $ = s => document.querySelector(s), app = $('#app');
-const vazio = () => ({q: {}, top: {}, tar: {}, card: {}, sim: [], prova: {}, dis: {}, hist: []});
+const vazio = () => ({q: {}, top: {}, tar: {}, card: {}, sim: [], prova: {}, dis: {}, hist: [], aula: {}});
 let S = vazio();
 try { S = Object.assign(S, JSON.parse(localStorage.getItem(K))); } catch (e) {}
 const salva = () => { try { localStorage.setItem(K, JSON.stringify(S)); } catch (e) { alert('Não consegui salvar neste navegador. Faça um backup na aba Backup.'); } };
@@ -114,9 +114,23 @@ V.edital = () => {
   em('button[data-id]', 'click', b => { const n = ((S.top[b.dataset.id] || 0) + 1) % 3; S.top[b.dataset.id] = n; salva(); b.className = 'n' + n; b.textContent = NV[n]; V.edital.aberto = b.dataset.d; $('#p-' + b.dataset.d).textContent = Math.round(dominio(b.dataset.d) * 100) + '%'; });
 };
 
+V.aulas = arg => {
+  const i = D.aulas.findIndex(x => x.id === arg), a = D.aulas[i];
+  if (!a) {
+    const ds = [...new Set(D.aulas.map(x => x.d))];
+    app.innerHTML = `<h1>Aulas completas</h1><p class="mu">Teoria desde o básico, exemplos e exercícios. Tente cada exercício no papel antes de abrir a solução. As disciplinas sem aula ainda têm só o resumo.</p>` +
+      ds.map(d => { const l = D.aulas.filter(x => x.d === d), ok = l.filter(x => S.aula[x.id]).length; return `<div class="card"><h2>${nomeD(d)}</h2>${barra(ok / l.length)}<div class="mu">${ok}/${l.length} estudadas</div>${l.map(x => `<div class="top"><span><a href="#aulas/${x.id}">${esc(x.t)}</a></span><span class="mu" style="flex:0">${S.aula[x.id] ? '✓' : ''}</span></div>`).join('')}</div>`; }).join('');
+    return;
+  }
+  const prox = D.aulas[i + 1];
+  app.innerHTML = `<p><a href="#aulas">← Todas as aulas</a></p><article class="card"><h1>${esc(a.t)}</h1>${a.h}</article>
+  <div class="row"><button id="ok" class="${S.aula[a.id] ? 'sec' : ''}">${S.aula[a.id] ? 'Estudada ✓ (desmarcar)' : 'Marcar como estudada'}</button><a class="btn sec" href="#treino/${a.d}">Treinar questões</a>${prox ? `<a class="btn sec" href="#aulas/${prox.id}">Próxima aula</a>` : ''}</div>`;
+  $('#ok').onclick = () => { S.aula[a.id] = !S.aula[a.id]; salva(); $('#ok').textContent = S.aula[a.id] ? 'Estudada ✓ (desmarcar)' : 'Marcar como estudada'; $('#ok').className = S.aula[a.id] ? 'sec' : ''; };
+};
+
 V.resumos = arg => {
   const r = D.resumos.find(x => x.d === arg) || D.resumos[0];
-  app.innerHTML = `<div class="row">${D.resumos.map(x => `<a class="btn ${x === r ? '' : 'sec'}" href="#resumos/${x.d}">${x.d === 'ger' ? 'Gerais' : x.d.slice(1)}</a>`).join('')}</div><article class="card">${r.h}</article><div class="row"><a class="btn" href="#treino/${r.d === 'ger' ? 'gerais' : r.d}">Treinar este assunto</a></div>`;
+  app.innerHTML = `<div class="row">${D.resumos.map(x => `<a class="btn ${x === r ? '' : 'sec'}" href="#resumos/${x.d}">${x.d === 'ger' ? 'Gerais' : x.d.slice(1)}</a>`).join('')}</div><article class="card">${r.h}</article><div class="row">${D.aulas.some(x => x.d === r.d) ? '<a class="btn" href="#aulas">Aulas completas</a>' : ''}<a class="btn" href="#treino/${r.d === 'ger' ? 'gerais' : r.d}">Treinar este assunto</a></div>`;
 };
 
 /* uma questão por vez, com correção imediata */
@@ -257,7 +271,7 @@ V.backup = () => {
   $('#im').onchange = async e => { try { const o = JSON.parse(await e.target.files[0].text()); if (!o.q || !o.top) throw 0; if (!confirm('Substituir o progresso atual pelo do arquivo?')) return; S = Object.assign(vazio(), o); salva(); location.hash = '#inicio'; } catch (x) { alert('Arquivo inválido.'); } };
 };
 
-const ABAS = [['inicio', 'Início'], ['edital', 'Edital'], ['resumos', 'Resumos'], ['treino', 'Treino'], ['simulado', 'Simulado'], ['provas', 'Provas FGV'], ['cards', 'Flashcards'], ['discursiva', 'Discursiva'], ['cronograma', 'Cronograma'], ['backup', 'Backup']];
+const ABAS = [['inicio', 'Início'], ['edital', 'Edital'], ['aulas', 'Aulas'], ['resumos', 'Resumos'], ['treino', 'Treino'], ['simulado', 'Simulado'], ['provas', 'Provas FGV'], ['cards', 'Flashcards'], ['discursiva', 'Discursiva'], ['cronograma', 'Cronograma'], ['backup', 'Backup']];
 function rota() {
   const [aba, arg] = location.hash.slice(1).split('/');
   const k = V[aba] ? aba : 'inicio';

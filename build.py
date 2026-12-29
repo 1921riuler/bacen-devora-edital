@@ -89,8 +89,18 @@ def md2html(t):
             out.append('<div class="tw"><table><tr>' + ''.join(f'<th>{c}</th>' for c in rows[0]) + '</tr>' +
                        ''.join('<tr>' + ''.join(f'<td>{c}</td>' for c in r) + '</tr>' for r in rows[1:]) + '</table></div>')
             tab = []
-    for l in t.splitlines():
+    linhas, i = t.splitlines(), 0
+    while i < len(linhas):
+        l = linhas[i]; i += 1
         s = l.strip()
+        if s.startswith('```') or s.startswith('?? '):
+            fim = '```' if s.startswith('```') else '??fim'
+            j = next(k for k in range(i, len(linhas)) if linhas[k].strip() == fim)
+            bloco, i = linhas[i:j], j + 1
+            fecha()
+            if fim == '```': out.append('<pre>' + html.escape('\n'.join(bloco), quote=False) + '</pre>')
+            else: out.append(f'<div class="ex"><p>{inline(s[3:])}</p><details><summary>Ver solução</summary>{md2html(chr(10).join(bloco))}</details></div>')
+            continue
         if s.startswith('|'):
             if lst: out.append('</ul>'); lst = False
             tab.append(s); continue
@@ -122,6 +132,15 @@ for f in sorted((S / 'material').glob('*.md')):
             cards.append({'d': d, 'f': f'{re.sub("[*]", "", c[0])} ({sec})', 'v': inline(' · '.join(c[1:]))})
 for c in cards: c['id'] = 'c' + qid(c['f'] + c['v'])
 
+# aulas completas
+aulas = []
+for f in sorted((S / 'aulas').glob('*.md')):
+    t = f.read_text(encoding='utf-8')
+    titulo, corpo_aula = t.split('\n', 1)
+    aulas.append({'id': f.stem, 'd': f.stem.split('_')[0], 't': titulo.lstrip('# '), 'h': md2html(corpo_aula),
+                  'min': max(1, round(len(corpo_aula.split()) / 130))})
+print('aulas', len(aulas))
+
 # edital
 topicos = []
 atual = None
@@ -151,7 +170,7 @@ guia = md2html(disc_md.split('## Temas para treinar')[0] + '## Exemplo' + disc_m
 
 provas = json.loads((S / 'provas.json').read_text(encoding='utf-8'))
 
-dados = dict(textos=textos, disc=[{'id': a, 'n': b, 'p': c, 'g': g} for a, b, c, g in DISC], q=Q, resumos=resumos,
+dados = dict(aulas=aulas, textos=textos, disc=[{'id': a, 'n': b, 'p': c, 'g': g} for a, b, c, g in DISC], q=Q, resumos=resumos,
              cards=cards, topicos=topicos, crono=crono, temas=temas, guia=guia, provas=provas)
 (R / 'dados.js').write_text('window.D=' + json.dumps(dados, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
 print('questões', len(Q), '| cards', len(cards), '| tópicos', len(topicos), '| dias', len(crono), '| temas', len(temas))
