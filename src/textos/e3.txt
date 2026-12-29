@@ -1,0 +1,7 @@
+Should a machine say no?
+
+A loan officer who turns down an applicant can usually be asked why. An algorithm is less forthcoming. As lenders hand more decisions to machine-learning models, the question of how to explain a refusal has moved from seminar rooms to courtrooms.
+
+Defenders of automation point out that human judgement is hardly a model of fairness. People are swayed by accents, surnames and the hour of the day. A well-built system applies the same rules to everyone. Its critics reply that consistency is no virtue if the rules themselves are skewed. A model trained on past decisions may faithfully reproduce past prejudice, even when sensitive attributes are removed, because other variables, such as a postcode, can act as proxies.
+
+The sensible response is neither to ban such models nor to trust them blindly. Lenders should test outcomes across groups, document how their systems work and give applicants a route to appeal to a human being. None of this is free. But the alternative, in which nobody can say why a family was denied a home, would surely cost more.

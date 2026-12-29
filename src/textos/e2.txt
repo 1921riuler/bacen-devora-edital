@@ -1,0 +1,7 @@
+Instant money, instant risks
+
+Instant payment systems have transformed everyday life in several emerging economies. Transfers that once took days now settle within seconds, at any hour, and often at no cost to individuals. Street vendors who used to deal only in cash can now be paid with a phone. By drawing millions into the formal financial system, these schemes have achieved in a few years what decades of campaigns had failed to deliver.
+
+Speed, however, cuts both ways. Money that moves in seconds is hard to claw back, a fact that has not escaped fraudsters. Many scams do not break the technology at all; they simply persuade victims to send the funds themselves.
+
+Regulators are therefore introducing safeguards, such as lower limits at night and mechanisms that freeze suspicious transfers. Banks, for their part, increasingly rely on models that score each transaction in real time. The difficulty is one of balance. A filter that is too strict will block honest payments and annoy customers, whereas one that is too lax will let criminals through. No setting eliminates both kinds of mistake.

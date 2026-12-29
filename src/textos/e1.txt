@@ -1,0 +1,7 @@
+The quiet cost of dirty data
+
+Few managers would admit to running their organisations on guesswork. Yet many do so unwittingly, because the figures on their dashboards rest on records that nobody has checked. A duplicated customer here, a missing date there: taken one by one, such flaws seem trivial. Taken together, they can distort an entire strategy.
+
+The usual remedy is a grand clean-up. A team is assembled, the database is scrubbed, and everyone celebrates. Within months, however, the errors creep back, since the process that produced them has been left untouched. Cleaning data without fixing its source is rather like mopping the floor while the tap is still running.
+
+A more promising approach places responsibility with those who create the data. If a clerk knows why a field matters, and is told when it is wrong, quality tends to improve. Technology helps: automated checks can reject implausible values at the moment of entry. But software alone will not do the job. Unless someone owns each dataset, warnings will be ignored as surely as car alarms.

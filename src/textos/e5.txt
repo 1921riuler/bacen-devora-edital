@@ -1,0 +1,7 @@
+The cloud has a landlord
+
+Moving to the cloud was supposed to set organisations free from the burden of running their own machines. In many respects it has. Capacity that once took months to procure can now be rented in minutes and returned just as quickly.
+
+But renting is not owning. Over time, applications become entwined with a provider's proprietary services, and data piles up where it is cheap to put in and expensive to take out. By the time the bill starts to hurt, leaving may be impractical. For a single firm this is a commercial headache. For a financial system in which many banks depend on the same few providers, it is something more serious: an outage at one could disrupt them all at once.
+
+Supervisors have begun to take notice. Some now require institutions to have exit plans and to show that critical services would survive the loss of a supplier. Such plans are tedious to write and harder to test. They are nonetheless worth the trouble, for a contingency plan that has never been rehearsed is little more than a hopeful document.

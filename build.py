@@ -17,13 +17,20 @@ def qid(s): return hashlib.md5(s.encode()).hexdigest()[:8]
 
 # questões: tópico~enunciado~certa~4 erradas~explicação
 Q = []
+nl = lambda s: s.replace('\\n', '\n')
+textos = {f.stem: f.read_text(encoding='utf-8').strip() for f in sorted((S / 'textos').glob('*.txt'))}
 for d, *_ in DISC:
-    for n, l in enumerate((S / 'q' / f'{d}.txt').read_text(encoding='utf-8').splitlines(), 1):
-        if not l.strip(): continue
-        p = l.split('~')
-        assert len(p) == 8, (d, n, len(p), l)
-        assert len(set(p[2:7])) == 5, (d, n, 'alternativa repetida')
-        Q.append({'id': qid(d + p[1]), 'd': d, 't': p[0], 'q': p[1], 'o': p[2:7], 'x': p[7]})
+    for pasta in ('q', 'fgv'):
+        for n, l in enumerate((S / pasta / f'{d}.txt').read_text(encoding='utf-8').splitlines(), 1):
+            if not l.strip(): continue
+            p = l.split('~')
+            assert len(p) == 8, (pasta, d, n, len(p), l)
+            assert len(set(p[2:7])) == 5, (pasta, d, n, 'alternativa repetida')
+            t, _, tx = p[0].partition('@')
+            q = {'id': qid(d + tx + p[1]), 'd': d, 't': t, 'q': nl(p[1]), 'o': p[2:7], 'x': p[7]}
+            if tx: assert tx in textos, (d, n, tx); q['tx'] = tx
+            if pasta == 'fgv': q['f'] = 1
+            Q.append(q)
 
 # diagnóstico (gabarito no fim do arquivo)
 md = (S / 'diagnostico.md').read_text(encoding='utf-8')
@@ -119,7 +126,7 @@ guia = md2html(disc_md.split('## Temas para treinar')[0] + '## Exemplo' + disc_m
 
 provas = json.loads((S / 'provas.json').read_text(encoding='utf-8'))
 
-dados = dict(disc=[{'id': a, 'n': b, 'p': c, 'g': g} for a, b, c, g in DISC], q=Q, resumos=resumos,
+dados = dict(textos=textos, disc=[{'id': a, 'n': b, 'p': c, 'g': g} for a, b, c, g in DISC], q=Q, resumos=resumos,
              cards=cards, topicos=topicos, crono=crono, temas=temas, guia=guia, provas=provas)
 (R / 'dados.js').write_text('window.D=' + json.dumps(dados, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
 print('questões', len(Q), '| cards', len(cards), '| tópicos', len(topicos), '| dias', len(crono), '| temas', len(temas))
