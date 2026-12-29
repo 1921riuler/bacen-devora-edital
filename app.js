@@ -52,17 +52,19 @@ function relatorio() {
     '\n\nAssuntos fracos:\n' + (fracos().slice(0, 12).map(a => `- ${nomeD(a.d)} / ${a.t}: ${a.ok}/${a.vistas}`).join('\n') || '- nenhum ainda') +
     '\n\nQuestões em que errei por último:\n' + (D.q.filter(q => S.q[q.id] && !S.q[q.id].ult).sort((a, b) => S.q[b.id].e - S.q[a.id].e).slice(0, 20).map(q => `- [${q.d}/${q.t}] ${q.q.split('\n')[0].slice(0, 140)}`).join('\n') || '- nenhuma');
 }
+const trecho = (a, s) => ((D.aulas.find(x => x.id === a) || {h: ''}).h.split(/(?=<h3>)/).find(p => p.startsWith(`<h3>${s}. `)) || '');
+const rever = q => { const t = trecho(q.a, q.s).match(/^<h3>\d+\. (.*?)<\/h3>/); return t ? `<details class="rever" data-a="${q.a}" data-s="${q.s}"><summary>Rever na aula: ${t[1]}</summary><div></div></details>` : ''; };
 /* comentário completo de uma questão, na ordem em que as alternativas apareceram */
 function comentario(q, ops, marcada) {
   const letra = o => 'ABCDE'[ops.indexOf(o)];
   if (!q.k) {
     const pedido = `Errei esta questão do BACEN. Comente nos mínimos detalhes: por que a certa está certa, por que cada uma das outras está errada, o conceito por trás e como não errar de novo.\n\n${q.q}\n\n${ops.map((o, j) => 'ABCDE'[j] + ') ' + o).join('\n')}\n\nGabarito: ${letra(q.o[0])}. Eu marquei: ${marcada ? letra(marcada) : 'nada'}.` + (q.tx ? '\n\nTexto-base:\n' + D.textos[q.tx] : '');
-    return `<p><b>Resposta certa: ${letra(q.o[0])}) ${esc(q.o[0])}</b></p><p>${esc(q.x)}</p><p class="mu">O comentário detalhado desta questão ainda não foi escrito.</p><button class="sec pedir" data-p="${esc(pedido)}">Copiar para o Claude comentar</button>`;
+    return `<p><b>Resposta certa: ${letra(q.o[0])}) ${esc(q.o[0])}</b></p><p>${esc(q.x)}</p><p class="mu">O comentário detalhado desta questão ainda não foi escrito.</p><button class="sec pedir" data-p="${esc(pedido)}">Copiar para o Claude comentar</button>${rever(q)}`;
   }
   const erradas = ops.filter(o => o !== q.o[0]).sort((a, b) => (b === marcada) - (a === marcada));
   return `<div class="com"><h3>Por que ${letra(q.o[0])} é a certa</h3><p><i>${esc(q.o[0])}</i></p><p>${esc(q.k.c)}</p>
   <h3>Por que as outras estão erradas</h3>${erradas.map(o => `<p class="${o === marcada ? 'minha' : ''}"><b>${letra(o)}) ${esc(o)}</b>${o === marcada ? ' <span class="mu">· a que você marcou</span>' : ''}<br>${esc(q.k.e[q.o.indexOf(o) - 1])}</p>`).join('')}
-  <h3>Para não errar de novo</h3><p>${esc(q.k.d)}</p></div>`;
+  <h3>Para não errar de novo</h3><p>${esc(q.k.d)}</p>${rever(q)}</div>`;
 }
 const textoBase = id => { const [titulo, ...resto] = D.textos[id].split('\n'); return `<div class="card texto"><b>${esc(titulo)}</b><div class="enun">${esc(resto.join('\n').trim())}</div></div>`; };
 const vencidas = () => D.q.filter(q => S.q[q.id] && S.q[q.id].due <= dia());
@@ -79,6 +81,25 @@ function prontidao(g) {
 }
 const dominio = d => { const t = D.topicos.filter(x => !d || x.d === d); return t.length ? t.reduce((a, x) => a + (S.top[x.id] || 0), 0) / (2 * t.length) : 0; };
 
+const daAula = a => D.q.filter(q => q.a === a);
+function diaDeHoje() {
+  if (!S.hoje || S.hoje.d !== dia()) {
+    const nota = a => { const r = desempenho(a.d), feitas = D.aulas.filter(x => x.d === a.d && S.aula[x.id]).length; return pontos(a.d) * (1 - (r.vistas >= 3 ? r.taxa : .5) + .05) / (1 + feitas); };
+    const prox = D.aulas.filter(a => !S.aula[a.id] && daAula(a.id).length).sort((a, b) => nota(b) - nota(a))[0];
+    S.hoje = {d: dia(), a: prox && prox.id, chk: 0, cards: 0};
+  }
+  return S.hoje;
+}
+function roteiro() {
+  const h = diaDeHoje(), a = D.aulas.find(x => x.id === h.a), nv = vencidas().length, dg = D.q.filter(q => q.dg && S.q[q.id]).length;
+  const p = [];
+  if (dg < 40) p.push([false, `Fazer o diagnóstico (${dg}/40). É ele que ajusta o resto.`, '#treino/diag']);
+  p.push([!nv, nv ? `Revisar ${nv} questão(ões) vencida(s)` : 'Revisão: nada vencido', '#treino/revisao']);
+  if (a) p.push([!!S.aula[a.id], `Estudar: ${nomeD(a.d)} · ${esc(a.t)}`, '#aulas/' + a.id], [!!h.chk, `Checagem: ${Math.min(5, daAula(a.id).length)} questões dessa aula`, '#treino/aula:' + a.id]);
+  p.push([h.cards >= 10, `Flashcards (${Math.min(h.cards, 10)}/10)`, '#cards']);
+  const i = p.findIndex(x => !x[0]);
+  return `<div class="card hoje"><h2>Estudar agora</h2>${p.map(([ok, t, u], j) => `<div class="top passo ${ok ? 'feito' : ''}"><span>${ok ? '✓' : j + 1 + '.'} ${t}</span><a class="btn ${j === i ? '' : 'sec'}" href="${u}">${j === i ? 'Começar' : 'Abrir'}</a></div>`).join('')}${i < 0 ? '<p><b>Roteiro de hoje concluído.</b></p>' : ''}</div>`;
+}
 const V = {};
 V.inicio = () => {
   const faltam = Math.ceil((new Date('2027-04-11T08:00:00-03:00') - Date.now()) / 864e5);
@@ -86,7 +107,8 @@ V.inicio = () => {
   const E = prontidao('E'), G = prontidao('G');
   const meta = (r, min) => `<div class="big">${r.pts.toFixed(0)}<span class="mu">/${r.max}</span></div>${barra(r.pts / r.max)}<div class="mu">mínimo ${min}${r.semDado ? ` · ${r.semDado} disciplina(s) com menos de 5 questões` : ''}</div>`;
   app.innerHTML = `<h1>${faltam > 0 ? faltam + ' dias para a prova' : 'Chegou o dia'}</h1>
-  ${hoje ? `<div class="card hoje"><div class="mu">${hoje.d === dia() ? 'Hoje' : 'Próxima tarefa'} · ${br(hoje.d)} · ${hoje.h}h</div><label class="tar"><input type="checkbox" data-t="${hoje.d}" ${S.tar[hoje.d] ? 'checked' : ''}><span>${esc(hoje.t)}</span></label></div>` : ''}
+  ${roteiro()}
+  ${hoje ? `<div class="card"><div class="mu">${hoje.d === dia() ? 'Hoje' : 'Próxima tarefa'} · ${br(hoje.d)} · ${hoje.h}h</div><label class="tar"><input type="checkbox" data-t="${hoje.d}" ${S.tar[hoje.d] ? 'checked' : ''}><span>${esc(hoje.t)}</span></label></div>` : ''}
   <div class="grid">
    <div class="card"><div class="mu">Específicos (estimativa)</div>${meta(E, 30)}</div>
    <div class="card"><div class="mu">Gerais (estimativa)</div>${meta(G, 15)}</div>
@@ -94,7 +116,7 @@ V.inicio = () => {
    <div class="card"><div class="mu">Revisão vencida</div><div class="big">${vencidas().length}</div><a class="btn" href="#treino/revisao">Revisar agora</a></div>
   </div>
   <div class="row"><a class="btn" href="#treino/diag">Diagnóstico (40)</a><a class="btn sec" href="#treino">Treinar</a><a class="btn sec" href="#simulado">Simulado</a></div>
-  <div class="card"><h2>Onde melhorar</h2>${fracos().length ? fracos().slice(0, 6).map(a => `<div class="top"><span><b>${esc(a.t)}</b> <span class="mu">${nomeD(a.d)} · ${a.ok}/${a.vistas}</span></span><a href="#resumos/${['pt', 'en', 'rlm', 'leg'].includes(a.d) ? 'ger' : a.d}">resumo</a><a href="#treino/t:${a.d}:${encodeURIComponent(a.t)}">treinar</a></div>`).join('') : '<p class="mu">Aparece depois que você responder algumas questões.</p>'}
+  <div class="card"><h2>Onde melhorar</h2>${fracos().length ? fracos().slice(0, 6).map(a => `<div class="top"><span><b>${esc(a.t)}</b> <span class="mu">${nomeD(a.d)} · ${a.ok}/${a.vistas}</span></span><a href="${(q => q ? `#aulas/${q.a}/${q.s}` : '#aulas')(D.q.find(q => chave(q) === chave(a)))}">aula</a><a href="#treino/t:${a.d}:${encodeURIComponent(a.t)}">treinar</a></div>`).join('') : '<p class="mu">Aparece depois que você responder algumas questões.</p>'}
   ${reforco().length ? `<p><b>Reforço sugerido para esta semana</b> (dentro das 20h): ${reforco().map(o => `${o.x.n} ${String(o.h).replace('.', ',')}h`).join(' · ')}.</p>` : ''}
   <div class="row"><a class="btn" href="#treino/adaptativo">Treino adaptativo (20)</a><button id="rel" class="sec">Copiar relatório para o Claude</button></div><textarea id="reltx" hidden></textarea></div>
   <div class="card"><h2>Por disciplina</h2><div class="tw"><table><tr><th>Disciplina</th><th>Pts</th><th>Acerto</th><th>7 dias</th><th>Questões vistas</th><th>Edital</th></tr>
@@ -124,7 +146,7 @@ V.aulas = arg => {
   }
   const prox = D.aulas[i + 1];
   app.innerHTML = `<p><a href="#aulas">← Todas as aulas</a></p><article class="card"><h1>${esc(a.t)}</h1>${a.h}</article>
-  <div class="row"><button id="ok" class="${S.aula[a.id] ? 'sec' : ''}">${S.aula[a.id] ? 'Estudada ✓ (desmarcar)' : 'Marcar como estudada'}</button><a class="btn sec" href="#treino/${a.d}">Treinar questões</a>${prox ? `<a class="btn sec" href="#aulas/${prox.id}">Próxima aula</a>` : ''}</div>`;
+  <div class="row"><button id="ok" class="${S.aula[a.id] ? 'sec' : ''}">${S.aula[a.id] ? 'Estudada ✓ (desmarcar)' : 'Marcar como estudada'}</button>${daAula(a.id).length ? `<a class="btn" href="#treino/aula:${a.id}">Testar ${Math.min(5, daAula(a.id).length)} questões desta aula</a>` : ''}<a class="btn sec" href="#treino/${a.d}">Treinar a disciplina</a>${prox ? `<a class="btn sec" href="#aulas/${prox.id}">Próxima aula</a>` : ''}</div>`;
   $('#ok').onclick = () => { S.aula[a.id] = !S.aula[a.id]; salva(); $('#ok').textContent = S.aula[a.id] ? 'Estudada ✓ (desmarcar)' : 'Marcar como estudada'; $('#ok').className = S.aula[a.id] ? 'sec' : ''; };
 };
 
@@ -134,10 +156,10 @@ V.resumos = arg => {
 };
 
 /* uma questão por vez, com correção imediata */
-function sessao(lista, titulo) {
+function sessao(lista, titulo, aoFim) {
   let i = 0, ac = 0;
   const passo = () => {
-    if (i >= lista.length) { app.innerHTML = `<h1>${titulo}</h1><div class="card"><div class="big">${ac}/${lista.length}</div><p>${lista.length ? Math.round(100 * ac / lista.length) + '% de acerto. O que você errou volta amanhã na revisão.' : 'Nada para revisar agora.'}</p><a class="btn" href="#treino">Nova sessão</a></div>`; return; }
+    if (i >= lista.length) { if (aoFim) aoFim(); app.innerHTML = `<h1>${titulo}</h1><div class="card"><div class="big">${ac}/${lista.length}</div><p>${lista.length ? Math.round(100 * ac / lista.length) + '% de acerto. O que você errou volta amanhã na revisão.' : 'Nada para revisar agora.'}</p><div class="row"><a class="btn" href="#inicio">Voltar ao roteiro de hoje</a><a class="btn sec" href="#treino">Nova sessão</a></div></div>`; return; }
     const q = lista[i], ops = embaralha(q.o);
     app.innerHTML = `<div class="mu">${titulo} · ${i + 1}/${lista.length} · ${nomeD(q.d)} · ${esc(q.t)}</div>${q.tx ? textoBase(q.tx) : ''}<div class="card"><p class="enun">${esc(q.q)}</p>${ops.map((o, j) => `<button class="op" data-j="${j}">${'ABCDE'[j]}) ${esc(o)}</button>`).join('')}<div id="fb"></div></div>`;
     em('.op', 'click', b => {
@@ -154,6 +176,10 @@ function sessao(lista, titulo) {
 
 V.treino = arg => {
   if (arg === 'diag') return sessao(D.q.filter(q => q.dg).sort((a, b) => a.dg - b.dg), 'Diagnóstico');
+  if (arg && arg.startsWith('aula:')) {
+    const id = arg.slice(5), a = D.aulas.find(x => x.id === id), soltas = daAula(id).filter(q => !q.tx);
+    if (a) return sessao(adaptativo(soltas.length >= 5 ? soltas : daAula(id), 5), 'Checagem · ' + esc(a.t), () => { const h = diaDeHoje(); if (h.a === id) { h.chk = 1; salva(); } });
+  }
   if (arg === 'revisao') return sessao(embaralha(vencidas()), 'Revisão do dia');
   const pool = (f, n = 20) => adaptativo(D.q.filter(f), n);
   if (arg === 'adaptativo') return sessao(pool(() => true), 'Treino adaptativo');
@@ -232,7 +258,7 @@ V.cards = arg => {
     app.innerHTML = `<h1>Flashcards</h1><div class="row"><select id="f"><option value="">Todas as disciplinas</option>${D.resumos.map(r => `<option value="${r.d}" ${r.d === arg ? 'selected' : ''}>${nomeD(r.d)}</option>`).join('')}</select><span class="mu">${fila.length - i} para hoje · ${todos.length} no total</span></div>
     ${c ? `<div class="card flash"><div><b>${esc(c.f)}</b></div><div id="v" hidden>${c.v}</div></div><div class="row" id="a"><button id="ver">Ver resposta</button></div>` : '<div class="card">Nada pendente aqui hoje.</div>'}`;
     $('#f').onchange = e => location.hash = '#cards/' + e.target.value;
-    if (c) $('#ver').onclick = () => { $('#v').hidden = false; $('#a').innerHTML = '<button id="n" class="sec">Errei</button><button id="s">Lembrei</button>'; $('#n').onclick = () => { registra(S.card, c.id, false); i++; passo(); }; $('#s').onclick = () => { registra(S.card, c.id, true); i++; passo(); }; };
+    if (c) $('#ver').onclick = () => { $('#v').hidden = false; $('#a').innerHTML = '<button id="n" class="sec">Errei</button><button id="s">Lembrei</button>'; $('#n').onclick = () => { diaDeHoje().cards++; registra(S.card, c.id, false); i++; passo(); }; $('#s').onclick = () => { diaDeHoje().cards++; registra(S.card, c.id, true); i++; passo(); }; };
   };
   passo();
 };
@@ -273,13 +299,16 @@ V.backup = () => {
 
 const ABAS = [['inicio', 'Início'], ['edital', 'Edital'], ['aulas', 'Aulas'], ['resumos', 'Resumos'], ['treino', 'Treino'], ['simulado', 'Simulado'], ['provas', 'Provas FGV'], ['cards', 'Flashcards'], ['discursiva', 'Discursiva'], ['cronograma', 'Cronograma'], ['backup', 'Backup']];
 function rota() {
-  const [aba, arg] = location.hash.slice(1).split('/');
+  const [aba, arg, sub] = location.hash.slice(1).split('/');
   const k = V[aba] ? aba : 'inicio';
   clearInterval(relogio);
   $('#nav').innerHTML = ABAS.map(([id, n]) => `<a href="#${id}" class="${id === k ? 'on' : ''}">${n}</a>`).join('');
   V[k](arg); window.scrollTo(0, 0);
+  if (k === 'aulas' && sub) { const h = [...app.querySelectorAll('article h3')].find(x => x.textContent.startsWith(sub + '. ')); if (h) h.scrollIntoView(); }
 }
 window.addEventListener('hashchange', rota);
+/* o trecho só é montado quando a pessoa abre */
+document.addEventListener('toggle', e => { const d = e.target; if (d.classList && d.classList.contains('rever') && d.open && !d.lastElementChild.innerHTML) d.lastElementChild.innerHTML = trecho(d.dataset.a, d.dataset.s); }, true);
 document.addEventListener('click', e => { const b = e.target.closest('.pedir'); if (!b) return; const falha = () => prompt('Copie o texto:', b.dataset.p); navigator.clipboard ? navigator.clipboard.writeText(b.dataset.p).then(() => b.textContent = 'Copiado. Cole no Claude.', falha) : falha(); });
 /* clicar de novo no link da rota atual reinicia a tela */
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); rota(); } });

@@ -145,6 +145,26 @@ for f in sorted((S / 'aulas').glob('*.md'), key=lambda f: (ordem.index(f.stem.sp
                   'min': max(1, round(len(corpo_aula.split()) / 130))})
 print('aulas', len(aulas))
 
+# liga cada questão ao trecho de aula que a explica
+import math, collections
+mapa = json.loads((S / 'mapa.json').read_text(encoding='utf-8'))
+def termos(t): return set(re.findall(r'[a-zà-ú0-9_]{3,}', t.lower()))
+secoes = {}
+for f in (S / 'aulas').glob('*.md'):
+    for bloco in re.split(r'(?m)^(?=## )', f.read_text(encoding='utf-8')):
+        m = re.match(r'## (\d+)\. (.+)', bloco)
+        if m: secoes[f.stem, int(m[1])] = termos(bloco)
+freq = collections.Counter(w for s in secoes.values() for w in s)
+for q in Q:
+    if 'dg' in q:
+        aula, sec = mapa['diag'][q['dg'] - 1].split(':'); cand = [(aula, int(sec))]
+    else:
+        n, ss = mapa['assuntos'][q['d']][q['t']].split(':'); cand = [(f"{q['d']}_{int(n):02d}", int(x)) for x in ss.split(',')]
+    assert all(c in secoes for c in cand), (q['d'], q['t'], cand)
+    alvo = termos(' '.join([q['q'], q['o'][0], q['x'], q.get('k', {}).get('c', '')]))
+    q['a'], q['s'] = max(cand, key=lambda c: sum(math.log(len(secoes) / freq[w]) for w in alvo & secoes[c]))
+print('ligadas a aulas', len(Q), '| aulas sem questão:', [a['id'] for a in aulas if not any(q['a'] == a['id'] for q in Q)])
+
 # edital
 topicos = []
 atual = None
