@@ -118,7 +118,7 @@ V.aulas = arg => {
   const i = D.aulas.findIndex(x => x.id === arg), a = D.aulas[i];
   if (!a) {
     const ds = [...new Set(D.aulas.map(x => x.d))];
-    app.innerHTML = `<h1>Aulas completas</h1><p class="mu">Teoria desde o básico, exemplos e exercícios. Tente cada exercício no papel antes de abrir a solução. As disciplinas sem aula ainda têm só o resumo.</p>` +
+    app.innerHTML = `<h1>Aulas completas</h1><p class="mu">Teoria desde o básico, exemplos e exercícios. Tente cada exercício no papel antes de abrir a solução. Siga a ordem que o seu diagnóstico indicar.</p>` +
       ds.map(d => { const l = D.aulas.filter(x => x.d === d), ok = l.filter(x => S.aula[x.id]).length; return `<div class="card"><h2>${nomeD(d)}</h2>${barra(ok / l.length)}<div class="mu">${ok}/${l.length} estudadas</div>${l.map(x => `<div class="top"><span><a href="#aulas/${x.id}">${esc(x.t)}</a></span><span class="mu" style="flex:0">${S.aula[x.id] ? '✓' : ''}</span></div>`).join('')}</div>`; }).join('');
     return;
   }

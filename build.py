@@ -75,9 +75,12 @@ assert len({q['id'] for q in Q}) == len(Q)
 # resumos: markdown simples -> HTML
 def inline(s):
     s = html.escape(s, quote=False)
-    s = re.sub(r'`([^`]+)`', r'<code>\1</code>', s)
+    cod = []  # trechos de código ficam fora das outras regras
+    s = re.sub(r'`([^`]+)`', lambda m: cod.append(m[1]) or f'\x00{len(cod) - 1}\x00', s)
+    s = re.sub(r'\[([^\]]+)\]\((https://[^)\s]+)\)', r'<a href="\2" target="_blank" rel="noopener">\1</a>', s)
     s = re.sub(r'\*\*([^*]+)\*\*', r'<b>\1</b>', s)
-    return re.sub(r'(?<![\w*])\*([^*\n]+)\*(?![\w*])', r'<i>\1</i>', s)
+    s = re.sub(r'(?<![\w*])\*([^*\n]+)\*(?![\w*])', r'<i>\1</i>', s)
+    return re.sub(r'\x00(\d+)\x00', lambda m: f'<code>{cod[int(m[1])]}</code>', s)
 
 def md2html(t):
     out, lst, tab = [], False, []
@@ -134,7 +137,8 @@ for c in cards: c['id'] = 'c' + qid(c['f'] + c['v'])
 
 # aulas completas
 aulas = []
-for f in sorted((S / 'aulas').glob('*.md')):
+ordem = [x[0] for x in DISC]
+for f in sorted((S / 'aulas').glob('*.md'), key=lambda f: (ordem.index(f.stem.split('_')[0]), f.stem)):
     t = f.read_text(encoding='utf-8')
     titulo, corpo_aula = t.split('\n', 1)
     aulas.append({'id': f.stem, 'd': f.stem.split('_')[0], 't': titulo.lstrip('# '), 'h': md2html(corpo_aula),
