@@ -1,0 +1,12 @@
+Vocabulary~"The committee will eventually publish the report." "Eventually" means:~at some point in the end~possibly~occasionally~immediately~by chance~False friend with "eventualmente".
+Vocabulary~"Actually, inflation fell." "Actually" means:~in fact~currently~soon~partially~again~"Atualmente" is "currently".
+Connectors~"The model is accurate, albeit slow." "Albeit" means:~although~because~therefore~unless~besides~Concession.
+Connectors~"Liquidity is high; nonetheless, risks remain." The connector shows:~contrast~cause~addition~condition~sequence~Similar to "nevertheless".
+Connectors~"Whereas banks were resilient, insurers struggled." "Whereas" introduces:~a contrast~a purpose~a result~an example~a time limit~While, in contrast.
+Connectors~"Data must be anonymised lest individuals be identified." "Lest" means:~to prevent that~so that they can~even though~as long as~because~Formal.
+Reading~"Central banks have tightened policy, which should, with a lag, curb demand." The text suggests the effect on demand is:~expected but delayed~immediate~impossible~already complete~irrelevant~"With a lag".
+Reading~"The findings should be interpreted with caution given the small sample." The author:~warns about limited evidence~rejects the findings~claims certainty~asks to ignore the data~praises the sample size~Hedging.
+Vocabulary~"Policy rate" refers to:~the central bank's benchmark interest rate~an insurance premium~a government regulation fee~the exchange rate~a tax rate~Selic in Brazil.
+Grammar~"Had the bank acted earlier, losses ___ smaller."~would have been~will be~are~had been~would be being~Third conditional with inversion.
+Grammar~"The data ___ been validated before the release."~had~was~did~were having~is~Past perfect passive.
+Vocabulary~"Stakeholders" are:~parties with an interest in the outcome~only shareholders~auditors only~software tools~investment funds only~Broader than shareholders.

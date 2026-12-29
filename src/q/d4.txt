@@ -1,0 +1,42 @@
+Descritiva~Dados 2, 3, 3, 4, 18: a medida de posição menos afetada pelo valor 18 é:~mediana~média~variância~amplitude~desvio-padrão~A mediana (3) é robusta.
+Descritiva~Amostra 4, 6, 8: a variância amostral é:~4~2,67~2~8~16~Desvios -2, 0, 2: soma dos quadrados 8, dividida por n-1 = 2.
+Descritiva~Se cada valor é multiplicado por 3, a variância:~é multiplicada por 9~é multiplicada por 3~não muda~é somada de 9~é multiplicada por 6~Var(aX) = a²Var(X).
+Descritiva~Distribuição com assimetria positiva acentuada tende a ter:~média maior que a mediana~média menor que a mediana~média igual à moda~mediana maior que a moda em zero~variância nula~A cauda direita puxa a média.
+Descritiva~Temperatura em graus Celsius é uma variável de escala:~intervalar~nominal~ordinal~razão~binária~O zero é arbitrário.
+Probabilidade~P(A)=0,5, P(B)=0,4 e independentes. P(A ou B):~0,7~0,9~0,2~0,5~0,6~0,5+0,4-0,2.
+Probabilidade~Duas moedas honestas: probabilidade de ao menos uma cara:~3/4~1/2~1/4~2/3~1~1 menos a chance de duas coroas.
+Bayes~Fábrica A produz 60% (1% defeito) e B 40% (3% defeito). Dado um defeito, P(ser de B):~2/3~1/3~0,40~0,03~0,75~0,012/(0,006+0,012).
+Distribuições~Chegadas independentes a uma taxa média por hora são modeladas por:~Poisson~binomial com n fixo~normal padrão~uniforme~t de Student~Média e variância iguais a λ.
+Distribuições~Binomial com n=100 e p=0,2 tem média e variância:~20 e 16~20 e 20~20 e 4~2 e 16~50 e 25~np e np(1-p).
+Distribuições~Na normal, aproximadamente 95% dos valores estão a até:~2 desvios-padrão da média~1 desvio-padrão~3 desvios-padrão~0,5 desvio-padrão~4 desvios-padrão~Regra 68-95-99,7.
+TCL~O Teorema Central do Limite afirma que, com n grande e variância finita:~a distribuição da média amostral aproxima-se da normal~os dados passam a ser normais~a variância populacional se anula~a mediana iguala a média populacional~todo estimador é não viesado~Vale para a média, não para os dados.
+Amostragem~Dividir a população em grupos homogêneos e sortear dentro de cada um é amostragem:~estratificada~por conglomerados~sistemática~por conveniência~bola de neve~Conglomerado sorteia grupos inteiros.
+Estimação~Um estimador cujo valor esperado é o parâmetro é:~não viesado~consistente necessariamente~eficiente necessariamente~robusto~suficiente~Viés zero.
+Intervalos~Média 50, σ=10, n=100. IC de 95% aproximado:~48,04 a 51,96~30,4 a 69,6~49,8 a 50,2~40 a 60~47 a 53~Erro-padrão 1; 50 ± 1,96.
+Testes~Rejeitar uma hipótese nula verdadeira é:~erro tipo I~erro tipo II~poder~nível de confiança~acerto~Probabilidade α.
+Testes~Mantido o restante, aumentar o tamanho da amostra:~aumenta o poder do teste~aumenta β~aumenta o erro-padrão~muda H0~reduz o poder~Menor erro-padrão, mais sensibilidade.
+Testes~p-valor de 0,03 com α=0,05 leva a:~rejeitar H0~aceitar H0 como provada~concluir que H0 tem 3% de chance~concluir efeito grande~aumentar α~Significância não mede tamanho do efeito.
+Testes~Comparar medianas/posições de 3 grupos independentes sem supor normalidade:~Kruskal-Wallis~ANOVA~Wilcoxon pareado~teste t~Shapiro-Wilk~Alternativa não paramétrica à ANOVA.
+Testes~Associação entre duas variáveis categóricas em tabela grande:~qui-quadrado de independência~teste t pareado~Durbin-Watson~ADF~F de Fisher-Snedecor para médias~Com células pequenas, use o exato de Fisher.
+Regressão~No modelo ln(y) = a + b ln(x), b é:~a elasticidade de y em relação a x~a variação absoluta de y~o R²~o intercepto~o desvio-padrão~Modelo log-log.
+Regressão~Multicolinearidade alta (não perfeita) provoca:~erros-padrão inflados, sem viés nos coeficientes~coeficientes viesados~heterocedasticidade~autocorrelação~R² negativo~VIF mede.
+Regressão~Omitir variável que afeta y positivamente e se correlaciona negativamente com x gera em b viés:~para baixo~para cima~nulo~apenas na variância~indeterminado sempre~Sinal = positivo × negativo.
+Regressão~Um bom instrumento deve ser:~correlacionado com o regressor endógeno e não com o erro~correlacionado com o erro~não correlacionado com o regressor~igual à variável dependente~constante~Relevância e exogeneidade.
+Regressão~Teste usado para detectar heterocedasticidade:~Breusch-Pagan~Durbin-Watson~Dickey-Fuller~Jarque-Bera~Granger~White também serve.
+Logística~Coeficiente 0,7 em regressão logística: exp(0,7)≈2 significa que uma unidade a mais de x:~dobra a razão de chances~dobra a probabilidade~soma 0,7 à probabilidade~soma 2 ao logit~reduz as chances pela metade~É razão de chances, não de probabilidades.
+Painel~O estimador de efeitos fixos NÃO estima o coeficiente de variáveis:~invariantes no tempo~que variam no tempo~contínuas~defasadas~binárias que mudam~A transformação within as elimina.
+Painel~No teste de Hausman, rejeitar H0 favorece:~efeitos fixos~efeitos aleatórios~pooled~MQO sem intercepto~variáveis instrumentais sempre~Indica correlação entre efeito e regressores.
+Séries~H0 do teste ADF:~a série tem raiz unitária~a série é estacionária~os resíduos são normais~não há sazonalidade~há cointegração~No KPSS a H0 é a estacionariedade.
+Séries~ACF corta após a defasagem 1 e PACF decai. Sugere:~MA(1)~AR(1)~ARMA(1,1)~passeio aleatório~AR(2)~ACF identifica a ordem MA.
+Séries~Em ARIMA(2,1,0), o número de diferenciações é:~1~2~0~3~indefinido~A ordem é (p,d,q).
+Séries~Duas séries I(1) com combinação linear estacionária são:~cointegradas~independentes~espúrias necessariamente~sazonais~heterocedásticas~Modela-se com VECM.
+Séries~"X causa Y no sentido de Granger" significa que:~o passado de X ajuda a prever Y~X causa Y fisicamente~Y não depende do próprio passado~X e Y são cointegradas~X é exógena estrita~É precedência preditiva.
+Sobrevivência~Observação em que o estudo termina antes de o evento ocorrer:~censurada à direita~truncada à esquerda~ausente MNAR~outlier~duplicada~Kaplan-Meier usa essa informação.
+Sobrevivência~Suposição central do modelo de Cox:~riscos proporcionais ao longo do tempo~tempos normais~ausência de censura~risco constante~homocedasticidade~A razão de riscos não muda no tempo.
+Causal~Tratados sobem de 10 para 18 e controles de 9 para 12. Efeito por diferenças-em-diferenças:~5~8~3~6~11~(18-10)-(12-9).
+Causal~Benefício concedido a quem tem nota acima de 700. Método natural:~regressão descontínua~controle sintético~ARIMA~PCA~Kaplan-Meier~Explora o salto no ponto de corte.
+Causal~Uma única região recebe a política e há várias regiões não tratadas com longo histórico:~controle sintético~teste A/B~regressão logística~análise de sobrevivência~qui-quadrado~Combina doadoras.
+Causal~O propensity score é:~a probabilidade de receber o tratamento dadas as covariáveis~o efeito do tratamento~o p-valor~o resíduo da regressão~a variância do resultado~Só controla observáveis.
+Reamostragem~Reamostrar com reposição para estimar a variabilidade de uma estatística:~bootstrap~jackknife~permutação sem reposição~estratificação~blocagem~Jackknife deixa um de fora.
+Extremos~Excessos acima de um limiar alto são modelados pela distribuição:~generalizada de Pareto~normal~binomial~Poisson~uniforme~Abordagem POT; máximos de blocos usam GEV.
+Extremos~Parâmetro de forma ξ>0 na GEV indica:~cauda pesada (Fréchet)~cauda limitada (Weibull)~Gumbel~variância nula~dados normais~ξ=0 é Gumbel.

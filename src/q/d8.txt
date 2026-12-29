@@ -1,0 +1,21 @@
+Decisão~Análise que recomenda a melhor ação sob restrições:~prescritiva~descritiva~diagnóstica~preditiva~exploratória~Usa otimização ou simulação.
+Decisão~Critério que minimiza o máximo arrependimento:~Savage~Laplace~Wald~Hurwicz~maximax~Matriz de arrependimento.
+Decisão~Critério que trata os cenários como equiprováveis:~Laplace~Savage~maximin~Hurwicz~Bayes com priori informativa~Média simples.
+Decisão~Opção A: 60% de ganhar 100 e 40% de perder 50. Valor esperado:~40~50~60~100~10~0,6×100 - 0,4×50.
+Decisão~No AHP, a consistência dos julgamentos é aceitável se a razão for:~menor que 0,10~maior que 0,90~igual a 1~menor que 0,50~negativa~Senão, revisar comparações.
+Decisão~Variar uma premissa por vez para ver o efeito no resultado é:~análise de sensibilidade~simulação de Monte Carlo~análise de cenários conjuntos~análise de sobrevivência~análise fatorial~Cenários mudam várias juntas.
+Decisão~Em programação linear com solução ótima, ela pode ser encontrada em:~um vértice da região viável~o centro da região~qualquer ponto inviável~o maior coeficiente~sempre na origem~Base do simplex.
+Gestão~Representação dos quatro pilares do BSC original:~financeira, clientes, processos internos e aprendizado~forças, fraquezas, oportunidades e ameaças~planejar, fazer, checar e agir~legalidade, moralidade, publicidade e eficiência~iniciação, planejamento, execução e encerramento~Kaplan e Norton.
+Gestão~Diferença entre projeto e processo:~o projeto é temporário e gera resultado único~o processo tem fim definido e único~o projeto é repetitivo~o processo não gera valor~não há diferença~Processo é contínuo.
+Gestão~No Scrum, quem prioriza o Product Backlog:~Product Owner~Scrum Master~Developers~gerente funcional~stakeholders por voto~PO maximiza o valor.
+Gestão~Prática central do Kanban:~limitar o trabalho em progresso~sprints fixos obrigatórios~papel de Scrum Master~estimativa em pontos obrigatória~documento de requisitos fechado~Melhora o fluxo.
+Gestão~Notação padrão para modelar processos:~BPMN~UML de classes~DER~DAX~WSDL~Business Process Model and Notation.
+Riscos~Contratar seguro é tratamento de risco do tipo:~transferir/compartilhar~evitar~aceitar~mitigar a probabilidade~ignorar~O impacto passa a terceiro.
+Público~Princípios expressos no art. 37 da Constituição:~legalidade, impessoalidade, moralidade, publicidade e eficiência~legalidade, igualdade, fraternidade~eficácia, eficiência e efetividade~transparência e economicidade apenas~liderança, estratégia e controle~LIMPE.
+Público~Pela LAI, a regra geral é:~publicidade, com sigilo como exceção~sigilo, com publicidade como exceção~acesso só a servidores~informação paga~acesso só por decisão judicial~Lei 12.527/2011.
+Políticas~No modelo lógico, a redução da inadimplência decorrente de um programa é:~resultado/impacto~insumo~atividade~produto entregue~restrição~Produto é o que se entrega.
+Políticas~Medir impacto causal de uma política exige:~um contrafactual~apenas o antes e depois~opinião dos gestores~o orçamento executado~o número de servidores~Senão há confundimento.
+BCB~Pela LC 179/2021, os mandatos do presidente e diretores do BC:~são fixos, de 4 anos, não coincidentes com o do Presidente da República~são livres, sem prazo~coincidem com o do Presidente~são de 8 anos vitalícios~são anuais~Base da autonomia.
+BCB~Quem define a meta da taxa Selic:~Copom~CMN~Tesouro Nacional~CVM~Congresso~O CMN define a meta de inflação.
+BCB~Tecnologia usada pelo supervisor para supervisionar melhor:~SupTech~RegTech~FinTech de crédito~InsurTech~AgTech~RegTech é do lado da instituição.
+BCB~Arranjo de pagamentos instantâneos instituído e operado pelo BC:~Pix~SCR~Open Finance~Selic como arranjo de varejo~SWIFT~Liquidação no SPI.

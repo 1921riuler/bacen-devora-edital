@@ -1,0 +1,30 @@
+ETL~Na abordagem ELT:~os dados brutos são carregados e transformados no destino~a transformação ocorre antes da carga~não há carga~só há dados estruturados~a origem faz as agregações~Aproveita o processamento do destino.
+CDC~Método de CDC que captura exclusões com baixo impacto na origem:~leitura do log de transações~coluna de data de alteração~consulta periódica completa~trigger em toda tabela~contagem de linhas~Timestamp não vê deletes.
+ETL~Conferir contagens e somas entre origem e destino é:~reconciliação~particionamento~orquestração~enriquecimento~serialização~Controle de integridade da carga.
+Airflow~No Airflow, um DAG é:~um grafo acíclico dirigido de tarefas e dependências~um banco de metadados~um executor~um conector~um tipo de sensor~Não admite ciclos.
+Airflow~Componente do Airflow que espera uma condição ser satisfeita:~sensor~hook~XCom~scheduler~executor~Hook é conexão com sistemas externos.
+Airflow~XCom serve para:~trocar pequenos valores entre tarefas~transferir grandes volumes de dados~agendar DAGs~armazenar segredos~escalar workers~Dados grandes vão para armazenamento externo.
+Kafka~No Kafka, mensagens com a mesma chave:~vão para a mesma partição~são descartadas~vão para tópicos diferentes~são lidas por todos os consumidores do grupo~perdem a ordem~Com o particionador padrão e nº de partições fixo.
+Kafka~Em um grupo com 2 consumidores e um tópico de 6 partições:~cada consumidor lê 3 partições~os dois leem todas as partições~apenas um consumidor lê~há erro de rebalanceamento~cada partição vai aos dois~Cada partição tem um consumidor no grupo.
+Mensageria~No modelo publish/subscribe:~cada assinatura recebe uma cópia da mensagem~cada mensagem vai a um único consumidor no sistema~não há tópicos~o produtor conhece os consumidores~não há armazenamento~Na fila, um só consome.
+Mensageria~Garantia que pode duplicar, mas não perde mensagens:~at least once~at most once~exactly once~no once~best effort sem confirmação~Exige consumidor idempotente.
+Formatos~Formato colunar com esquema e compressão, indicado para análise:~Parquet~CSV~XML~JSON~TXT delimitado~Lê só as colunas necessárias.
+Formatos~Formato binário orientado a linha, com esquema, comum em streaming:~Avro~Parquet~ORC~CSV~PDF~Parquet e ORC são colunares.
+Streaming~Janela de tamanho fixo e sem sobreposição:~tumbling~sliding~session~global~hopping sobreposta~Session depende de inatividade.
+Streaming~Mecanismo que limita a espera por eventos atrasados:~watermark~checkpoint~offset~shuffle~broadcast~Usado com event time.
+Arquiteturas~A arquitetura Kappa se diferencia da Lambda por:~usar um único caminho de streaming~ter camadas batch e speed separadas~não usar log~ser apenas batch~exigir Hadoop~Reprocessa relendo o log.
+Spark~É uma ação (dispara execução) no Spark:~collect()~filter()~withColumn()~select()~groupBy()~Transformações são preguiçosas.
+Spark~Operação que normalmente causa shuffle:~groupBy com agregação~filter~map~select de colunas~union~Precisa redistribuir por chave.
+Spark~Para reduzir o número de partições evitando shuffle completo:~coalesce()~repartition()~cache()~broadcast()~explode()~repartition sempre embaralha.
+Spark~Junção de uma tabela enorme com uma muito pequena, a estratégia recomendada é:~broadcast join~produto cartesiano~sort-merge com mais shuffle~collect e laço~repartition para 1~Envia a pequena a todos os executors.
+Spark~O otimizador de consultas do Spark SQL e DataFrames é o:~Catalyst~YARN~Hive Metastore~Zookeeper~MapReduce~Tungsten cuida da execução.
+Spark~Uma chave concentra 90% dos registros e uma task demora muito mais que as outras. Isso é:~data skew~data drift~deadlock~cold start~backfill~Salting ou AQE mitigam.
+Hadoop~No HDFS, os metadados dos arquivos ficam no:~NameNode~DataNode~ResourceManager~NodeManager~Reducer~DataNodes guardam blocos.
+Hadoop~Gerenciador de recursos do Hadoop:~YARN~Hive~HDFS~Pig~Sqoop~ResourceManager e NodeManager.
+Operação~Reexecutar uma carga sem duplicar dados requer:~idempotência~elasticidade~alta cardinalidade~normalização~criptografia~MERGE ou sobrescrita de partição.
+Operação~Os três pilares clássicos de observabilidade:~logs, métricas e rastros~volume, variedade e velocidade~confidencialidade, integridade e disponibilidade~extração, transformação e carga~bronze, silver e gold~Base para alertas.
+Operação~Mensagens que falham repetidamente são isoladas em:~dead letter queue~staging~cache~réplica líder~tabela fato~Permite analisar sem travar o fluxo.
+Nuvem~Modelo em que o cliente gerencia o sistema operacional de máquinas virtuais:~IaaS~PaaS~SaaS~FaaS~DaaS analítico~O provedor cuida do hardware.
+Nuvem~Na responsabilidade compartilhada, é sempre do cliente:~seus dados e o controle de acesso a eles~a segurança física do datacenter~o hardware~a rede física~o hypervisor~Segurança "na" nuvem.
+Nuvem~Capacidade de ajustar recursos automaticamente conforme a demanda:~elasticidade~portabilidade~durabilidade~multilocação~residência~Uma das características NIST.
+Nuvem~Latência inicial quando uma função serverless ociosa é acionada:~cold start~failover~shuffle~checkpoint~throttling de rede~Ambiente precisa ser inicializado.

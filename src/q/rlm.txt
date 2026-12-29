@@ -1,0 +1,20 @@
+Lógica~A contrapositiva de "se chove, a rua molha" é:~se a rua não molha, não chove~se não chove, a rua não molha~se a rua molha, chove~chove e a rua não molha~não chove ou não molha~p→q ≡ ¬q→¬p.
+Lógica~A negação de "Ana estuda e Bia trabalha" é:~Ana não estuda ou Bia não trabalha~Ana não estuda e Bia não trabalha~se Ana estuda, Bia trabalha~Ana estuda ou Bia trabalha~nem Ana nem Bia~De Morgan.
+Lógica~A negação de "todos os auditores programam" é:~algum auditor não programa~nenhum auditor programa~todos não programam~algum auditor programa~quem programa é auditor~Basta um contraexemplo.
+Lógica~p→q é equivalente a:~não p ou q~p e q~p ou não q~não q ou não p~p e não q~Falsa só com p verdadeira e q falsa.
+Lógica~Proposição sempre verdadeira é:~tautologia~contradição~contingência~falácia~silogismo~p ou não p.
+Argumentação~"Todo A é B. Todo B é C." Conclui-se:~todo A é C~todo C é A~algum C não é B~nenhum A é C~todo B é A~Transitividade.
+Conjuntos~30 usam SQL, 20 Python, 8 ambos. Usam ao menos um:~42~50~58~38~22~30+20-8.
+Porcentagem~Um valor sobe 25% e depois cai 20%. Variação final:~0%~+5%~-5%~+45%~-10%~1,25×0,80 = 1.
+Juros~R$ 1.000 a 10% ao mês por 2 meses, juros compostos, montante:~1.210~1.200~1.100~1.220~1.331~1000×1,1².
+Juros~R$ 2.000 a juros simples de 3% ao mês por 5 meses rendem:~300~318~150~600~309~J = Cit.
+Proporção~6 servidores analisam 120 processos em 5 dias. Em quantos dias 10 servidores analisam 200?~5~3~8~10~4~Cada um faz 4 por dia; 10 fazem 40; 200/40.
+Contagem~De quantas formas escolher 3 pessoas entre 6?~20~120~18~216~15~C(6,3).
+Contagem~Senhas de 3 dígitos distintos:~720~1000~120~900~504~10×9×8.
+Contagem~Anagramas de "DADA":~6~24~12~4~8~4!/(2!2!).
+Probabilidade~Dois dados: probabilidade de soma 7:~1/6~1/12~1/36~7/36~1/7~6 casos em 36.
+Probabilidade~Urna com 3 azuis e 2 brancas, duas retiradas sem reposição. P(duas azuis):~3/10~9/25~1/5~3/5~1/2~3/5 × 2/4.
+Geometria~Distância entre (1,2) e (4,6):~5~7~25~√7~3~√(9+16).
+Sequências~2, 6, 12, 20, 30, ...: próximo termo:~42~40~36~44~38~Diferenças 4, 6, 8, 10, 12.
+Estatística~Média de 4 notas é 7. Para a média de 5 ser 7,4, a quinta deve ser:~9~8~7,4~8,5~10~5×7,4 - 28.
+Unidades~3 m³ correspondem a:~3.000 litros~300 litros~30 litros~30.000 litros~3 litros~1 m³ = 1000 L.

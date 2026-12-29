@@ -1,0 +1,20 @@
+Conectivos~"Embora os dados fossem recentes, o modelo falhou." O conectivo expressa:~concessão~causa~consequência~condição~conformidade~Admite um obstáculo que não impede o fato.
+Conectivos~Em "O sistema caiu, portanto a carga atrasou", "portanto" indica:~conclusão~oposição~finalidade~tempo~comparação~Equivale a "logo".
+Conectivos~"Como não havia réplica, os dados se perderam." "Como" indica:~causa~comparação~conformidade~adição~concessão~Anteposto, com valor de "porque".
+Reescrita~Mantém o sentido de "Caso haja erro, o processo para":~Se houver erro, o processo para~Embora haja erro, o processo para~Como há erro, o processo para~Quando não há erro, o processo para~Para que haja erro, o processo para~Condição.
+Reescrita~"Os analistas, que revisaram o código, foram elogiados." Com as vírgulas, entende-se que:~todos os analistas revisaram o código~só alguns analistas revisaram~nenhum revisou~os elogiados não são analistas~a revisão é futura~Oração explicativa.
+Crase~Está correto o uso da crase em:~Entregou o relatório à diretoria~Começou à rodar o script~Referiu-se à ele~Pagamento à prazo~Foi à pé~Preposição + artigo feminino.
+Concordância~Assinale a forma correta:~Houve muitas falhas~Houveram muitas falhas~Fazem dois anos do projeto~Precisam-se de analistas~Vende-se bases de dados~Haver existencial é impessoal.
+Concordância~Assinale a correta:~Publicaram-se os resultados~Publicou-se os resultados~Trata-se-ão de casos raros~Haviam dúvidas~Deve haverem erros~Voz passiva sintética concorda com o sujeito.
+Regência~Forma culta:~Prefiro SQL a planilhas~Prefiro SQL do que planilhas~Prefiro mais SQL que planilhas~Prefiro antes SQL do que planilhas~Prefiro SQL que planilhas~Preferir X a Y.
+Regência~Com sentido de almejar, "visar" pede:~a preposição "a"~objeto direto sempre~a preposição "de"~a preposição "em"~a preposição "com"~Visa ao cargo.
+Pontuação~Vírgula INCORRETA em:~Os dados do sistema legado, foram migrados~Após a migração, os testes passaram~João, o analista, revisou~Testou, corrigiu e publicou~Sim, o erro persiste~Não se separa sujeito do verbo.
+Pronomes~Colocação correta:~Não se registrou o erro~Não registrou-se o erro~Se registrou o erro. (início de frase formal)~Que registrou-se~Nunca registrou-se~Palavra negativa atrai o pronome.
+Ortografia~Grafia correta pelo Acordo:~ideia, autoescola e micro-ondas~idéia, auto-escola e microondas~ideia, auto-escola e microondas~idéia, autoescola e micro ondas~ideía, autoescola e microondas~Ditongo aberto em paroxítona perdeu o acento.
+Verbos~"Se o modelo ___ em produção, avisaremos." Forma correta:~estiver~estar~estivesse~esta~estará~Futuro do subjuntivo.
+Verbos~"Quando eu ___ o relatório, envio." (ver):~vir~ver~verei~veja~vi~Futuro do subjuntivo de ver: vir.
+Classes~Em "Precisamos de dados que sejam confiáveis", "que" é:~pronome relativo~conjunção integrante~partícula expletiva~advérbio~interjeição~Retoma "dados".
+Classes~Em "Sabemos que o índice falhou", "que" é:~conjunção integrante~pronome relativo~pronome interrogativo~preposição~advérbio~Introduz oração substantiva.
+Coesão~Em "O BC publicou a norma. Ela entra em vigor hoje", "Ela" é recurso de:~referência anafórica~catáfora~elipse~repetição lexical~hipérbole~Retoma termo anterior.
+Tipologia~Texto que defende uma tese com argumentos é predominantemente:~dissertativo-argumentativo~narrativo~descritivo~injuntivo~lírico~Há tese e sustentação.
+Significação~"Mitigar um risco" significa:~atenuá-lo~eliminá-lo por completo~ampliá-lo~ignorá-lo~transferi-lo~Abrandar.

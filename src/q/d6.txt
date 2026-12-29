@@ -1,0 +1,37 @@
+Tipos~Agrupar clientes sem rótulos prévios é aprendizado:~não supervisionado~supervisionado~por reforço~por transferência supervisionada~por imitação~Não há variável alvo.
+Tipos~Agente que aprende por recompensas a partir de ações:~aprendizado por reforço~regressão~clustering~PCA~associação~Exploração e aproveitamento.
+Preparação~Forma correta de normalizar com validação cruzada:~ajustar o normalizador apenas no treino de cada fold~ajustar na base toda antes~ajustar no teste~ajustar em treino e teste separadamente~não dividir os dados~Use Pipeline.
+Preparação~Incluir como atributo uma variável registrada só depois do evento previsto é:~vazamento de dados~regularização~drift~subajuste~codificação~Infla a métrica.
+Preparação~Codificação adequada para variável nominal com poucas categorias:~one-hot~ordinal arbitrária~média do índice~logaritmo~PCA~Evita ordem falsa.
+Modelos~Algoritmo mais sensível à escala das variáveis:~k-NN~árvore de decisão~random forest~gradient boosting de árvores~naive Bayes categórico~Baseia-se em distâncias.
+Modelos~Random forest combina árvores por:~bagging com seleção aleatória de atributos~boosting sequencial de resíduos~poda única~média de regressões lineares~kernel~Reduz variância.
+Modelos~No gradient boosting, cada nova árvore é ajustada:~aos gradientes/resíduos do modelo atual~a uma amostra independente sem relação~ao teste~aos rótulos originais apenas~a um cluster~Sequencial.
+Modelos~A hipótese do naive Bayes é:~atributos condicionalmente independentes dada a classe~normalidade dos resíduos~classes equilibradas~linearidade no logit~homocedasticidade~Daí o "ingênuo".
+Modelos~No SVM, o kernel permite:~separar dados não linearmente separáveis~reduzir o número de classes~eliminar ruído~dispensar rótulos~calcular probabilidades exatas~Projeta implicitamente em outro espaço.
+Clustering~Vantagem do DBSCAN sobre o k-means:~encontra grupos de forma arbitrária e identifica ruído~exige k menor~é supervisionado~sempre é determinístico em densidades variadas~não tem parâmetros~Parâmetros: eps e minPts.
+Clustering~Métrica interna que avalia coesão e separação:~silhueta~AUC~RMSE~precisão~F1~Varia de -1 a 1.
+PCA~O primeiro componente principal é a direção:~de máxima variância dos dados~que separa as classes~de menor variância~correlacionada com o alvo~aleatória~Não usa rótulos.
+Validação~Modelo com erro muito baixo no treino e alto no teste apresenta:~sobreajuste~subajuste~viés alto~censura~drift de conceito~Variância alta.
+Validação~Aumentar a força da regularização L2 tende a:~aumentar o viés e reduzir a variância~reduzir o viés~zerar todos os coeficientes~aumentar a variância~não afetar o modelo~Trade-off.
+Validação~Para série temporal, a validação adequada:~treinar no passado e testar no futuro~k-fold aleatório~leave-one-out embaralhado~testar no passado~usar só o treino~Respeita a ordem.
+Métricas~VP=40, FP=10, FN=60, VN=890. A revocação é:~0,40~0,80~0,93~0,99~0,44~40/(40+60).
+Métricas~Com os mesmos números (VP=40, FP=10), a precisão é:~0,80~0,40~0,93~0,57~0,89~40/50.
+Métricas~Em base com 0,2% de positivos, a avaliação mais informativa é:~curva precisão-revocação~acurácia~especificidade isolada~contagem de VN~R²~A ROC pode parecer otimista.
+Métricas~AUC-ROC igual a 0,5 indica:~desempenho equivalente ao acaso~modelo perfeito~modelo sempre errado~classes balanceadas~sobreajuste~1 é perfeito.
+Métricas~Métrica de regressão que penaliza mais os erros grandes:~RMSE~MAE~mediana do erro absoluto~acurácia~F1~Eleva o erro ao quadrado.
+Interpretabilidade~SHAP baseia-se em:~valores de Shapley da teoria dos jogos cooperativos~componentes principais~p-valores~distância euclidiana~árvore única substituta apenas~Atribuições aditivas.
+MLOps~Mudança na distribuição das entradas em produção é:~drift de dados~drift de conceito~vazamento~underfitting~shuffle~P(X) muda.
+MLOps~Componente do MLflow para versionar e promover modelos:~Model Registry~Tracking apenas~Projects~DAG~Feature flag~Tracking registra experimentos.
+Redes~Ativação usual na saída para classificação multiclasse exclusiva:~softmax~ReLU~tanh~linear~degrau~Probabilidades somam 1.
+Redes~Backpropagation calcula:~os gradientes da perda em relação aos pesos pela regra da cadeia~a saída sem pesos~o número de camadas~os dados de teste~os hiperparâmetros~O otimizador atualiza os pesos.
+Redes~Arquitetura voltada a imagens com filtros compartilhados:~CNN~RNN~k-NN~ARIMA~naive Bayes~Convoluções e pooling.
+Redes~LSTM foi criada principalmente para:~lidar com dependências longas em sequências~processar imagens estáticas~reduzir dimensionalidade~agrupar dados~substituir a ativação~Mitiga o gradiente que desaparece.
+PLN~TF-IDF atribui peso alto a um termo:~frequente no documento e raro no corpus~presente em todos os documentos~ausente no documento~que é stopword~mais longo~IDF penaliza termos comuns.
+PLN~Mecanismo central do Transformer:~auto-atenção~recorrência~convolução~pooling máximo~árvore de decisão~Permite paralelismo.
+LLM~Temperatura mais alta na geração:~aumenta a diversidade das respostas~torna determinística~aumenta a janela de contexto~treina o modelo~elimina alucinações~Achata a distribuição.
+LLM~Similaridade de cosseno entre vetores ortogonais:~0~1~-1~0,5~infinito~cos 90° = 0.
+RAG~Vantagem principal do RAG sobre apenas o LLM:~fundamentar respostas em documentos atualizados e citáveis~dispensar recuperação~alterar os pesos do modelo~garantir verdade absoluta~reduzir o índice~Não elimina erros.
+RAG~Dividir documentos em trechos antes de indexar é:~chunking~reranking~grounding~fine-tuning~tokenização de pagamento~Tamanho e sobreposição importam.
+Agentes~Instrução maliciosa escondida em um documento recuperado que o modelo passa a obedecer é:~injeção indireta de prompt~alucinação~drift~overfitting~data skew~Trate conteúdo recuperado como dado.
+Agentes~Salvaguarda recomendada para ações irreversíveis de um agente:~aprovação humana e privilégio mínimo~temperatura alta~mais ferramentas~memória ilimitada~remover logs~Supervisão humana.
+IA~Modelos de difusão geram dados:~aprendendo a remover ruído gradualmente~por árvores de decisão~por regras fixas~por k-means~copiando o treino~Processo reverso de ruído.

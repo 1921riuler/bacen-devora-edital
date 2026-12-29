@@ -1,0 +1,26 @@
+Algoritmos~Complexidade média do merge sort:~O(n log n)~O(n)~O(n²)~O(log n)~O(1)~Divide e intercala.
+Algoritmos~Pior caso do quicksort:~O(n²)~O(n log n)~O(n)~O(log n)~O(2ⁿ)~Ocorre com pivôs sempre extremos.
+Estruturas~Estrutura usada na busca em largura (BFS):~fila~pilha~árvore binária de busca~tabela hash~heap máximo~DFS usa pilha.
+Estruturas~Tempo médio de busca de chave em um dicionário (hash):~O(1)~O(log n)~O(n)~O(n log n)~O(n²)~Pode degradar com muitas colisões.
+Paradigmas~Função que, para as mesmas entradas, retorna a mesma saída e não causa efeitos colaterais é:~pura~recursiva~polimórfica~geradora~virtual~Base do paradigma funcional.
+Paradigmas~Uma subclasse redefinir um método da classe-mãe é exemplo de:~polimorfismo por sobrescrita~encapsulamento~composição~abstração de dados apenas~recursão~Mesma interface, comportamento diferente.
+Python~Após def f(x, l=[]): l.append(x); return l, a segunda chamada f(2) depois de f(1) retorna:~[1, 2]~[2]~[1]~[]~erro~O valor padrão mutável é criado uma só vez.
+Python~Qual tipo é imutável?~tuple~list~dict~set~bytearray~Tuplas não podem ser alteradas.
+Python~Em pandas, df.loc[2:4] sobre índice inteiro padrão retorna:~as linhas de rótulo 2, 3 e 4~as linhas 2 e 3~somente a linha 2~as colunas 2 a 4~erro~loc inclui o fim; iloc não.
+Python~Para acrescentar a cada linha a média do seu grupo, usa-se:~groupby().transform('mean')~groupby().agg('mean')~pivot_table~melt~concat~transform mantém o número de linhas.
+Python~Em NumPy, somar um array (3,1) com um (1,4) produz formato:~(3,4)~(3,1)~(4,3)~(12,)~erro~Broadcasting expande dimensões de tamanho 1.
+APIs~Código HTTP que indica limite de requisições excedido:~429~401~403~404~500~Trate com espera e backoff.
+APIs~Método HTTP que NÃO é idempotente por definição:~POST~GET~PUT~DELETE~HEAD~Repetir POST pode criar duplicatas.
+R~Em R, x <- c(5,6,7); x[2] retorna:~6~7~5~c(5,6)~erro~Índice começa em 1.
+R~Função do dplyr que filtra linhas:~filter()~select()~mutate()~arrange()~summarise()~select escolhe colunas.
+R~Função do tidyr que transforma várias colunas em pares nome-valor:~pivot_longer()~pivot_wider()~separate()~unite()~nest()~Formato largo para longo.
+R~No data.table, o operador := serve para:~criar ou alterar colunas por referência~comparar igualdade~criar uma fórmula~unir tabelas~definir uma função~Evita cópias.
+R~Pacote de R voltado a aplicações web reativas:~Shiny~ggplot2~caret~purrr~readr~Estrutura ui e server.
+R~Ajusta modelo de riscos proporcionais de Cox no pacote survival:~coxph()~survfit()~glm()~auto.arima()~lm()~survfit gera Kaplan-Meier.
+Git~Comando que desfaz um commit criando um novo, sem reescrever a história:~git revert~git reset --hard~git rebase -i~git commit --amend~git clean~Seguro em branch compartilhada.
+Git~git pull equivale, por padrão, a:~fetch seguido de merge~push seguido de merge~clone~add e commit~stash~Pode ser configurado para rebase.
+Testes~Teste que verifica se uma funcionalidade antiga continua funcionando após mudança:~regressão~unitário de unidade nova~carga~aceitação inicial~fumaça de hardware~Protege contra quebras.
+Entrega~Publicar automaticamente em produção cada mudança aprovada pelos testes, sem intervenção, é:~implantação contínua~integração contínua~entrega contínua com aprovação manual~versionamento semântico~code review~Na entrega contínua há um portão manual.
+Contêineres~Diferença central entre contêiner e máquina virtual:~o contêiner compartilha o kernel do hospedeiro~o contêiner tem hypervisor próprio~a VM é sempre mais leve~o contêiner não usa imagem~a VM não isola processos~Por isso é mais leve.
+Contêineres~No Kubernetes, o objeto que mantém réplicas e faz atualização gradual:~Deployment~Service~ConfigMap~Secret~Volume~Service expõe um endereço estável.
+Algoritmos~A busca binária exige que a coleção esteja:~ordenada~sem repetidos~em uma lista ligada~em tabela hash~com tamanho par~Sem ordem não há como descartar metade.

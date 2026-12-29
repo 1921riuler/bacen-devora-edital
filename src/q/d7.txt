@@ -1,0 +1,26 @@
+Qualidade~O mesmo cliente cadastrado duas vezes fere a dimensão:~unicidade~validade~atualidade~acurácia de domínio~disponibilidade~Sem duplicatas.
+Qualidade~CPF com formato correto, mas de outra pessoa, é dado:~válido, porém inexato~inválido~incompleto~duplicado necessariamente~desatualizado~Validade é regra; acurácia é realidade.
+Qualidade~Data de nascimento vazia afeta:~completude~consistência~integridade referencial~unicidade~tempestividade~Falta o valor.
+Qualidade~Chave estrangeira apontando para registro inexistente fere:~integridade~completude~atualidade~validade sintática~confidencialidade~Relacionamento quebrado.
+Governança~No DAMA-DMBOK, a área que ocupa o centro da roda é:~governança de dados~modelagem~segurança~metadados~integração~Orienta as demais.
+Governança~Responsável por definições e qualidade no dia a dia:~data steward~custodiante~encarregado~operador~auditor externo~O owner responde pelo domínio.
+Governança~Área de TI que armazena e faz backup atua como:~custodiante~data owner~titular~controlador de negócio~data steward de definição~Cuida da operação técnica.
+LGPD~É dado pessoal sensível:~dado biométrico~e-mail corporativo~CPF~endereço~renda~Art. 5º, II.
+LGPD~Dado anonimizado, sem possibilidade razoável de reversão:~não é considerado dado pessoal~é sensível~é pseudonimizado~exige consentimento~é sigiloso bancário sempre~Art. 12.
+LGPD~NÃO é princípio do art. 6º:~lucratividade~finalidade~necessidade~transparência~prevenção~São dez princípios.
+LGPD~Tratar apenas o mínimo de dados necessário decorre do princípio da:~necessidade~adequação~livre acesso~não discriminação~qualidade~Minimização.
+LGPD~Quem realiza o tratamento em nome do controlador:~operador~encarregado~titular~ANPD~steward~Segue instruções.
+LGPD~Direito do titular diante de decisão tomada apenas por tratamento automatizado:~solicitar revisão~exigir o código-fonte sempre~proibir qualquer uso de IA~receber indenização automática~escolher o algoritmo~Art. 20.
+LGPD~Multa administrativa da LGPD para empresa privada:~até 2% do faturamento, limitada a R$ 50 milhões por infração~até 20% sem teto~valor fixo de R$ 1 milhão~até 10% do lucro~não há multa~Art. 52.
+LGPD~Sanção que NÃO se aplica a órgãos públicos:~multa pecuniária~advertência~publicização da infração~bloqueio dos dados~eliminação dos dados~Art. 52, §3º.
+LGPD~Prazo geral da Resolução CD/ANPD 15/2024 para comunicar incidente relevante:~3 dias úteis~24 horas corridas~72 horas corridas~10 dias úteis~30 dias~Contado do conhecimento.
+Privacidade~Substituir um dado sensível por um valor substituto, guardando o vínculo em cofre:~tokenização~hash sem sal~anonimização irreversível~agregação~supressão~Permite reverter com controle.
+Privacidade~Privacy by design significa:~incorporar a privacidade desde a concepção e como padrão~revisar após o incidente~exigir consentimento para tudo~criptografar apenas backups~delegar ao usuário~Proativa, não reativa.
+Segurança~Assinatura digital é gerada com:~a chave privada do emissor~a chave pública do emissor~a chave pública do destinatário~uma senha compartilhada~apenas um hash~Verifica-se com a pública.
+Segurança~Para cifrar uma mensagem que só o destinatário leia, usa-se:~a chave pública do destinatário~a chave privada do remetente~a chave pública do remetente~um hash~a chave privada do destinatário~Só a privada dele decifra.
+Segurança~RTO é:~o tempo máximo para restaurar o serviço~a perda máxima de dados~o custo do incidente~o nº de cópias~o nível de criptografia~RPO trata da perda de dados.
+Segurança~Controle de acesso baseado em função do cargo:~RBAC~ABAC~DAC por dono~MFA~SSO~ABAC usa atributos e contexto.
+Segurança~Princípio do Zero Trust:~nunca confiar implicitamente, sempre verificar~confiar na rede interna~autenticar uma única vez para sempre~bloquear toda nuvem~usar só firewall de borda~Presume violação.
+Segurança~Norma certificável de requisitos para SGSI:~ISO/IEC 27001~ISO/IEC 27002~ISO 9001~ISO 31000~ISO 8000~27002 é guia de controles.
+Segurança~Defesa principal contra SQL injection:~consultas parametrizadas~ocultar o nome das tabelas~aumentar o servidor~usar HTTP~desativar logs~Separa dado de comando.
+Ética~Verificar antes e durante o ciclo de vida os efeitos de um sistema automatizado sobre pessoas é:~avaliação de impacto algorítmico~teste de carga~data profiling~análise de sobrevivência~backup~Instrumento de IA responsável.

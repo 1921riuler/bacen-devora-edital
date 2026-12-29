@@ -1,0 +1,20 @@
+EDA~Sensores falham aleatoriamente, sem relação com nada: ausência do tipo:~MCAR~MAR~MNAR~censura~viés de seleção~Totalmente ao acaso.
+EDA~Padronização z-score resulta em variável com:~média 0 e desvio-padrão 1~mínimo 0 e máximo 1~soma 1~mediana 1~amplitude 100~Min-max leva a [0,1].
+EDA~Um tratamento parece melhor em cada subgrupo e pior no total. É o:~paradoxo de Simpson~efeito Hawthorne~viés de sobrevivência~sobreajuste~teorema de Bayes~Composição dos grupos.
+Indicadores~"Atingiu a meta, independentemente do custo" é medida de:~eficácia~eficiência~economicidade~efetividade~equidade~Eficiência relaciona produto e recurso.
+Indicadores~Percentual de processos analisados por hora de trabalho mede:~eficiência~eficácia~efetividade~legalidade~impacto social~Produto por recurso.
+Visualização~Eixo vertical de um gráfico de barras deve:~começar em zero~começar no menor valor~ser sempre logarítmico~ser omitido~começar na média~O comprimento codifica o valor.
+Visualização~Canal visual mais preciso para comparar quantidades:~posição em escala comum~área~ângulo~saturação de cor~volume~Cleveland e McGill.
+Visualização~Para mostrar a distribuição e os outliers de várias categorias lado a lado:~boxplot~pizza~linha~mapa coroplético~treemap~Mostra quartis e extremos.
+Visualização~Num coroplético comparando estados de tamanhos muito diferentes, deve-se representar:~taxas ou proporções~totais absolutos~nomes~apenas a área~contagem sem base~Totais refletem a população.
+Visualização~Paleta adequada a valores com ponto central significativo (desvio da meta):~divergente~categórica~arco-íris~monocromática sem centro~aleatória~Dois tons a partir do centro.
+Visualização~Prática de acessibilidade:~não depender apenas da cor para transmitir informação~usar vermelho e verde puros~reduzir contraste~remover rótulos~usar fontes decorativas~Use forma, rótulo ou textura.
+DAX~Diferença entre medida e coluna calculada:~a medida é avaliada na consulta, no contexto de filtro~a medida ocupa memória linha a linha~a coluna é avaliada a cada clique~a coluna não tem contexto de linha~não há diferença~Coluna é calculada na atualização.
+DAX~Função que itera uma tabela somando uma expressão linha a linha:~SUMX~SUM~CALCULATE~DIVIDE~ALL~SUM só recebe coluna.
+DAX~Para remover filtros dentro de um CALCULATE usa-se:~ALL~FILTER sobre a coluna filtrada~VALUES~RELATED~SELECTEDVALUE~Também REMOVEFILTERS.
+BI~Modo em que os dados ficam na fonte e cada visual gera consultas:~DirectQuery~Import~extração estática~cache local completo~dataflow~Import carrega em memória.
+BI~Recurso que restringe linhas exibidas conforme o usuário:~RLS~drill-down~tooltip~segmentação visual~bookmark~Row-level security.
+BI~Navegar de um resumo para uma página de detalhe filtrada é:~drill-through~drill-down~roll-up~pivot~merge~Drill-down desce a hierarquia na mesma visualização.
+Painéis~Painel com poucos KPIs, tendência e visão mensal para a diretoria é:~estratégico~operacional~de depuração~transacional~técnico de pipeline~Operacional é quase em tempo real.
+Storytelling~Ao apresentar a executivos, recomenda-se:~começar pela conclusão e implicação~começar pelo código~omitir limitações~mostrar todos os gráficos explorados~evitar recomendação~Método vai em apêndice.
+Avaliação~Um painel mostra "clientes com o app gastam mais; logo o app aumenta o gasto". A falha é:~inferir causa a partir de correlação~usar gráfico de barras~usar percentuais~mostrar a média~ter filtro interativo~Pode haver autosseleção.
