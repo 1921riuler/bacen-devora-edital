@@ -63,6 +63,12 @@ for f in sorted((S / 'coment').glob('*.txt')):
     for q in Q: ids[q['id']] = q
     for n, k in linhas_coment(f):
         p = ls[n - 1].split('~'); ids[qid(d + p[0].partition('@')[2] + p[1])]['k'] = k
+n_lin = lambda f: sum(bool(l.strip()) for l in f.read_text(encoding='utf-8').splitlines())
+for pasta in ('q', 'fgv'):
+    for d, *_ in DISC:
+        f = S / 'coment' / f'{pasta}_{d}.txt'
+        nums = [n for n, _ in linhas_coment(f)]
+        assert nums == list(range(1, n_lin(S / pasta / f'{d}.txt') + 1)), (f.name, len(nums), n_lin(S / pasta / f'{d}.txt'))
 print('comentadas', sum('k' in q for q in Q), 'de', len(Q))
 assert len({q['id'] for q in Q}) == len(Q)
 

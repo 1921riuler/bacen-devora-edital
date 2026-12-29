@@ -1,0 +1,20 @@
+1~A contrapositiva inverte e nega: se não molha, então não chove. É equivalente à original.~É a inversa, que não equivale.~É a recíproca, que não equivale.~É a negação da condicional.~A condicional equivale a "não chove OU molha"; aqui o "molha" foi negado, o que muda o sentido.~Contrapositiva: troque de lugar e negue as duas.
+2~De Morgan: não (p e q) = não p ou não q.~Exigir as duas negações é forte demais.~Condicional não é a negação.~"Ou" afirmativo não nega.~É equivalente a "não p e não q", que nega demais.~Negar "e" vira "ou"; negar "ou" vira "e".
+3~Basta existir um que não programe para "todos" ser falso.~É forte demais.~Equivale a "nenhum".~Não contradiz a frase original.~É a recíproca.~Negação de "todo" é "algum não".
+4~p → q ≡ não p ou q.~É a recíproca.~Não é equivalente à condicional.~Equivale a q → p.~É a negação de p → q.~Regra do "ne ou ma": nega a primeira OU mantém a segunda.
+5~Tautologia é verdadeira em todas as linhas da tabela-verdade.~Contradição é sempre falsa.~Contingência pode ser verdadeira ou falsa.~Falácia é argumento inválido.~Silogismo é forma de argumento.~"p ou não p" é o exemplo clássico.
+6~A está contido em B, B em C: A está contido em C.~Inverte a inclusão.~Não se pode garantir que exista C fora de B.~Contradiz a inclusão.~Recíproca da primeira premissa.~Desenhe os conjuntos um dentro do outro.
+7~30 + 20 − 8 = 42.~50 conta os 8 duas vezes.~58 soma a interseção.~38 subtrai a interseção de 30+20 errado.~22 é quem usa só SQL.~União = A + B − interseção.
+8~1,25 × 0,80 = 1: volta ao valor inicial.~+5% subtrai os percentuais.~Não há perda.~45% soma os percentuais.~−10% não corresponde.~Multiplique os fatores, não some percentuais.
+9~1000 × 1,1 × 1,1 = 1210.~1200 é juros simples.~1100 é um só mês.~1220 não corresponde.~1331 é três meses.~Composto: M = C(1+i)^t.
+10~J = 2000 × 0,03 × 5 = 300.~318 é o juro composto aproximado.~150 usa metade do prazo ou do capital.~600 usa 10 meses.~309 não corresponde.~Simples: J = C × i × t.
+11~Cada servidor faz 120/(6×5) = 4 por dia. Dez fazem 40; 200/40 = 5.~3 dias fariam só 120.~8 dias fariam 320.~10 dias fariam 400.~4 dias fariam 160.~Ache a produção unitária primeiro.
+12~C(6,3) = 6×5×4/(3×2×1) = 20.~120 é o arranjo, que considera a ordem.~18 é 6×3.~216 é 6³.~15 é C(6,2).~Comissão: ordem não importa, combinação.
+13~10 × 9 × 8 = 720.~1000 permite repetição.~120 é C(10,3), sem ordem.~900 é a contagem de números de 3 algarismos.~504 é 9×8×7.~Senha: ordem importa.
+14~4 letras com D repetido 2 vezes e A 2 vezes: 4!/(2!2!) = 6.~24 ignora as repetições.~12 considera só uma repetição.~4 é subcontagem.~8 não corresponde.~Divida pelo fatorial de cada repetida.
+15~Há 6 pares que somam 7 em 36: 1/6.~1/12 contaria 3 casos.~1/36 é um par específico.~7/36 usa o valor da soma.~1/7 não corresponde.~7 é a soma mais provável.
+16~3/5 × 2/4 = 6/20 = 3/10.~9/25 é com reposição.~1/5 não corresponde.~3/5 é só a primeira.~1/2 é só a segunda após a primeira azul.~Sem reposição, o total e os azuis diminuem.
+17~√((4−1)² + (6−2)²) = √25 = 5.~7 soma as diferenças (3+4).~25 é a distância ao quadrado.~√7 soma antes da raiz sem elevar.~3 é só a diferença em x.~Triângulo 3-4-5.
+18~As diferenças são 4, 6, 8, 10; a próxima é 12: 42.~40 usa diferença 10.~36 é o quadrado de 6.~44 usa diferença 14.~38 usa diferença 8.~Olhe as diferenças entre termos.
+19~Soma atual 28; para média 7,4 com 5 notas: 37; quinta = 9.~8 daria média 7,2.~7,4 não eleva o bastante.~8,5 daria 7,3.~10 daria 7,6.~Trabalhe com a soma, não com a média.
+20~1 m³ = 1000 litros; 3 m³ = 3000.~300 erra por 10.~30 erra por 100.~30.000 erra por 10.~3 confunde m³ com litro.~1 litro = 1 dm³.
