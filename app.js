@@ -52,6 +52,18 @@ function relatorio() {
     '\n\nAssuntos fracos:\n' + (fracos().slice(0, 12).map(a => `- ${nomeD(a.d)} / ${a.t}: ${a.ok}/${a.vistas}`).join('\n') || '- nenhum ainda') +
     '\n\nQuestões em que errei por último:\n' + (D.q.filter(q => S.q[q.id] && !S.q[q.id].ult).sort((a, b) => S.q[b.id].e - S.q[a.id].e).slice(0, 20).map(q => `- [${q.d}/${q.t}] ${q.q.split('\n')[0].slice(0, 140)}`).join('\n') || '- nenhuma');
 }
+/* comentário completo de uma questão, na ordem em que as alternativas apareceram */
+function comentario(q, ops, marcada) {
+  const letra = o => 'ABCDE'[ops.indexOf(o)];
+  if (!q.k) {
+    const pedido = `Errei esta questão do BACEN. Comente nos mínimos detalhes: por que a certa está certa, por que cada uma das outras está errada, o conceito por trás e como não errar de novo.\n\n${q.q}\n\n${ops.map((o, j) => 'ABCDE'[j] + ') ' + o).join('\n')}\n\nGabarito: ${letra(q.o[0])}. Eu marquei: ${marcada ? letra(marcada) : 'nada'}.` + (q.tx ? '\n\nTexto-base:\n' + D.textos[q.tx] : '');
+    return `<p><b>Resposta certa: ${letra(q.o[0])}) ${esc(q.o[0])}</b></p><p>${esc(q.x)}</p><p class="mu">O comentário detalhado desta questão ainda não foi escrito.</p><button class="sec pedir" data-p="${esc(pedido)}">Copiar para o Claude comentar</button>`;
+  }
+  const erradas = ops.filter(o => o !== q.o[0]).sort((a, b) => (b === marcada) - (a === marcada));
+  return `<div class="com"><h3>Por que ${letra(q.o[0])} é a certa</h3><p><i>${esc(q.o[0])}</i></p><p>${esc(q.k.c)}</p>
+  <h3>Por que as outras estão erradas</h3>${erradas.map(o => `<p class="${o === marcada ? 'minha' : ''}"><b>${letra(o)}) ${esc(o)}</b>${o === marcada ? ' <span class="mu">· a que você marcou</span>' : ''}<br>${esc(q.k.e[q.o.indexOf(o) - 1])}</p>`).join('')}
+  <h3>Para não errar de novo</h3><p>${esc(q.k.d)}</p></div>`;
+}
 const textoBase = id => { const [titulo, ...resto] = D.textos[id].split('\n'); return `<div class="card texto"><b>${esc(titulo)}</b><div class="enun">${esc(resto.join('\n').trim())}</div></div>`; };
 const vencidas = () => D.q.filter(q => S.q[q.id] && S.q[q.id].due <= dia());
 
@@ -119,8 +131,8 @@ function sessao(lista, titulo) {
       responde(q, certo); if (certo) ac++;
       app.querySelectorAll('.op').forEach(x => { x.disabled = true; if (ops[x.dataset.j] === q.o[0]) x.classList.add('ok'); });
       if (!certo) b.classList.add('no');
-      $('#fb').innerHTML = `<p><b>${certo ? 'Certo.' : 'Errado.'}</b> ${esc(q.x)}</p><button id="prox">Próxima</button>`;
-      $('#prox').onclick = () => { i++; passo(); }; $('#prox').focus();
+      $('#fb').innerHTML = `<p><b>${certo ? 'Certo.' : 'Errado.'}</b></p>` + (certo ? `<p>${esc(q.x)}</p>${q.k ? `<details><summary>Ver comentário completo</summary>${comentario(q, ops, null)}</details>` : ''}` : comentario(q, ops, ops[b.dataset.j])) + '<p><button id="prox">Próxima</button></p>';
+      $('#prox').onclick = () => { i++; passo(); window.scrollTo(0, 0); }; $('#prox').focus({preventScroll: true});
     });
   };
   passo();
@@ -168,7 +180,7 @@ V.simulado = () => {
         if (certo) D.disc.find(x => x.id === q.d).g === 'G' ? g++ : e++;
         if (i in resp) responde(q, certo);
         app.querySelectorAll(`[data-i="${i}"]`).forEach(x => { x.disabled = true; x.classList.remove('sel'); if (ops[i][x.dataset.j] === q.o[0]) x.classList.add('ok'); else if (+x.dataset.j === resp[i]) x.classList.add('no'); });
-        $('#x' + i).textContent = q.x;
+        const c = $('#x' + i); c.className = ''; c.innerHTML = certo ? `<p class="mu">${esc(q.x)}</p>` : comentario(q, ops[i], ops[i][resp[i]]);
       });
       S.sim.push({d: dia(), g, e}); salva(); $('#fim').remove();
       $('#res').innerHTML = `<div class="card hoje"><div class="big">${g}/30 · ${e}/60</div><p>${g >= 15 && e >= 30 ? 'Passaria dos mínimos.' : 'Abaixo de um dos mínimos.'} Role para cima para ver a correção.</p></div>`;
@@ -254,6 +266,7 @@ function rota() {
   V[k](arg); window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', rota);
+document.addEventListener('click', e => { const b = e.target.closest('.pedir'); if (!b) return; const falha = () => prompt('Copie o texto:', b.dataset.p); navigator.clipboard ? navigator.clipboard.writeText(b.dataset.p).then(() => b.textContent = 'Copiado. Cole no Claude.', falha) : falha(); });
 /* clicar de novo no link da rota atual reinicia a tela */
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); rota(); } });
 rota();

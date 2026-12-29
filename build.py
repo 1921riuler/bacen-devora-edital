@@ -45,6 +45,25 @@ for m in re.finditer(r'\*\*(\d+)\.\*\* (.+)\n(A\) .+)', corpo):
     Q.append({'id': 'dg%02d' % n, 'd': disc_de(n), 't': 'Diagnóstico',
               'q': m.group(2).replace('`', ''), 'o': [c] + ops, 'x': '', 'dg': n})
 assert sum('dg' in q for q in Q) == 40
+
+# comentários detalhados: número~por que a certa~4 sobre as erradas (mesma ordem)~como não errar
+def linhas_coment(f):
+    for l in f.read_text(encoding='utf-8').splitlines():
+        if not l.strip(): continue
+        p = l.split('~'); assert len(p) == 7, (f.name, p[0], len(p))
+        yield int(p[0]), {'c': p[1], 'e': p[2:6], 'd': p[6]}
+por_dg = {q['dg']: q for q in Q if 'dg' in q}
+for f in sorted((S / 'coment').glob('*.txt')):
+    if f.stem == 'diag':
+        for n, k in linhas_coment(f): por_dg[n]['k'] = k
+        continue
+    pasta, d = f.stem.split('_')  # ex.: q_d1.txt, comentário da linha n de src/q/d1.txt
+    ls = [l for l in (S / pasta / f'{d}.txt').read_text(encoding='utf-8').splitlines() if l.strip()]
+    ids = {}
+    for q in Q: ids[q['id']] = q
+    for n, k in linhas_coment(f):
+        p = ls[n - 1].split('~'); ids[qid(d + p[0].partition('@')[2] + p[1])]['k'] = k
+print('comentadas', sum('k' in q for q in Q), 'de', len(Q))
 assert len({q['id'] for q in Q}) == len(Q)
 
 # resumos: markdown simples -> HTML

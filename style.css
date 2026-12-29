@@ -39,3 +39,4 @@ label.tar{display:flex;gap:8px;padding:5px 0}label.tar input{margin-top:6px}
 .hoje{border-left:4px solid var(--ac2)}
 .enun{white-space:pre-wrap}
 .texto{max-height:45vh;overflow:auto;border-left:4px solid var(--ac)}
+.com{border-top:1px solid var(--ln);margin-top:8px}.com h3{margin:.8em 0 .2em}.com p{margin:.3em 0 .7em}.com .minha{border-left:4px solid var(--no);padding-left:10px}
